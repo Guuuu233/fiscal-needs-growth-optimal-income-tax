@@ -1,0 +1,2 @@
+identities within a pool (Section 4): exact in all 364 admissible draws
+growth identities (Appendix B): exact in all 1395 admissible draws

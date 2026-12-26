@@ -1,0 +1,3 @@
+e = .5: verified 0 <= t < 1, z increasing, weights positive (q s >= 0.4479); G/Y = 0.20723375
+  determinant -1637.94, -dln q/dln a = -0.25198067
+  dln[1/(1-t)]/dln a > 0 for every wage in [1.0126, 1.8682], at least 17.5% of types

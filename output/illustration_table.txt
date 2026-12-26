@@ -1,0 +1,6 @@
+== table
+G/Y = .2, G raised by 5% of initial output. Percentiles (0.05, 0.25, 0.5, 0.75, 0.95, 0.99)
+CRRA 1, e = 0.3: wedge, % 42.5  49.2  52.8  57.4  66.8  72.4 | change, points +1.55  +1.33  +1.12  +0.89  +0.54  +0.33 | cut in the transfer to type 1 / dG 0.79; every wedge up: True
+CRRA 1, e = 0.5: wedge, % 39.2  45.4  48.4  52.4  61.3  66.7 | change, points +1.64  +1.37  +1.13  +0.87  +0.51  +0.30 | cut in the transfer to type 1 / dG 0.77; every wedge up: True
+CRRA 2, e = 0.3: wedge, % 56.5  62.6  65.5  69.2  77.0  81.5 | change, points +1.38  +1.14  +0.96  +0.76  +0.47  +0.30 | cut in the transfer to type 1 / dG 0.72; every wedge up: True
+CRRA 2, e = 0.5: wedge, % 53.9  59.3  61.5  64.6  71.9  76.4 | change, points +1.46  +1.19  +0.98  +0.76  +0.46  +0.29 | cut in the transfer to type 1 / dG 0.69; every wedge up: True

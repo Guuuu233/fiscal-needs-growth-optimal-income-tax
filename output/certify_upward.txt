@@ -1,0 +1,2 @@
+verified: multiplier 0.1026381, c = 0.6666762, 2.4340238, z = 1.4999785, 2.1999838, G = 0.29963118; slack of the downward constraint 0.97125
+wedges: type 1 zero, type 2 -0.33870324

@@ -1,0 +1,14 @@
+e = .3: weights positive and increasing, q s from 0.433 to 21.599; z increasing; 1-t >= 0.600; Assumption 3 margin 2.935
+  c(n1) = [29.8601902 +/- 1.53e-8], G/Y = [0.184168568 +/- 1.85e-10], T'(c(n0)) = [0.60494 +/- 1.73e-6] < [0.71305 +/- 3.26e-6] = average T / average c
+  determinant [-4623.1568 +/- 1.36e-5], -dln q/dln a = [-0.30140537 +/- 2.10e-9]
+  marginal rate rises for every wage in [1.0118, 2.4270] (ln n from 1/300 to 76/300 of 3.5), at least 25.0% of types; falls on 222 steps of 300; undecided 3
+    n =  1.0000  t = 0.00000  dt/dln a = +0.0000000
+    n =  1.4191  t = 0.12361  dt/dln a = +0.0212072
+    n =  2.0138  t = 0.23511  dt/dln a = +0.0100432
+    n =  2.8577  t = 0.32361  dt/dln a = -0.0084429
+    n =  4.0552  t = 0.38042  dt/dln a = -0.0267322
+    n =  5.7546  t = 0.40000  dt/dln a = -0.0445414
+    n =  8.1662  t = 0.38042  dt/dln a = -0.0633864
+    n = 11.5883  t = 0.32361  dt/dln a = -0.0824667
+    n = 16.4446  t = 0.23511  dt/dln a = -0.0944191
+    n = 23.3361  t = 0.12361  dt/dln a = -0.0800160

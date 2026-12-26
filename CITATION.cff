@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Fiscal Needs, Growth, and Optimal Nonlinear Income Taxation"
+type: software
+version: 1.0.0
+date-released: 2026-12-26
+authors:
+  - name: "Dawei Liu"
+    affiliation: "Shanxi Normal University"
+repository-code: "https://github.com/Guuuu233/fiscal-needs-growth-optimal-income-tax"
+license: MIT
+keywords:
+  - optimal income taxation
+  - fiscal needs
+  - economic growth
+  - comparative statics
+  - risk aversion
+abstract: >-
+  Comparative statics of the optimal nonlinear income tax in the Mirrlees model: how the wedges of all skill
+  types respond to higher fiscal needs and to productivity growth, with counterexamples verified by interval
+  arithmetic. Produced with substantial participation of AI systems (see AI_DISCLOSURE.md); not peer reviewed.
+preferred-citation:
+  type: article
+  title: "Fiscal Needs, Growth, and Optimal Nonlinear Income Taxation"
+  authors:
+    - name: "Dawei Liu"
+  year: 2026
+  url: "https://github.com/Guuuu233/fiscal-needs-growth-optimal-income-tax"

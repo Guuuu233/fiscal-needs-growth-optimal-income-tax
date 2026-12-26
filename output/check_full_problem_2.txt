@@ -1,0 +1,4 @@
+block 2, T' > -e: no wedge falls, utility of every type falls: yes
+block 2, T' = -e: no wedge moves, utility of every type falls: yes
+block 2, T' < -e: no wedge rises, utility of every type falls: yes
+tolerance 0.005 on ln[1/(1-t)]

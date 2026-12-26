@@ -1,0 +1,6 @@
+== growth
+Subsistence = 1/4 of initial mean consumption, G/Y = .2, productivity x 2.5
+CRRA 1 above subsistence, e = 0.3: wedge, % 49.9  55.4  57.9  61.4  69.2  73.8 | change, points -4.72  -3.90  -3.22  -2.50  -1.47  -0.88
+CRRA 1 above subsistence, e = 0.5: wedge, % 47.4  52.0  53.7  56.5  63.7  68.1 | change, points -5.17  -4.15  -3.32  -2.50  -1.43  -0.84
+CRRA 2 above subsistence, e = 0.3: wedge, % 63.2  68.0  70.0  72.9  79.2  83.0 | change, points -3.58  -2.90  -2.43  -1.92  -1.17  -0.76
+CRRA 2 above subsistence, e = 0.5: wedge, % 61.2  65.2  66.3  68.3  74.2  77.9 | change, points -3.65  -2.92  -2.39  -1.85  -1.11  -0.71

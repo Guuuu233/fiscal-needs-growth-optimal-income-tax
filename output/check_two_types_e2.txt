@@ -1,0 +1,5 @@
+e = 2, k(1+e) = 1.02, al = 0.5: c1 = 0.41209, wedge 0.74643, dt1/dln a = 1.545e-5, average T' - average T/average c = -5.959e-5, bound on k holds: True
+e = 2, k(1+e) = 1.1, al = 0.5: c1 = 0.40331, wedge 0.75424, dt1/dln a = 4.515e-5, average T' - average T/average c = -0.0001758, bound on k holds: True
+e = 2, k(1+e) = 1.4, al = 0.5: c1 = 0.36808, wedge 0.78614, dt1/dln a = 0.0004187, average T' - average T/average c = -0.001725, bound on k holds: True
+e = 2, k(1+e) = 1.1, al = 1.0: c1 = 0.26416, wedge 0.65423, dt1/dln a = 0.000139, average T' - average T/average c = -0.0004905, bound on k holds: True
+e = 2, k(1+e) = 1.4, al = 1.0: c1 = 0.21787, wedge 0.69629, dt1/dln a = 0.0007765, average T' - average T/average c = -0.002615, bound on k holds: True

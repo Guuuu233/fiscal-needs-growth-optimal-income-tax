@@ -1,0 +1,4 @@
+initial wedge by percentile, %, continuum of types: 39.0  45.7  48.9  53.0  61.8  67.3
+initial welfare and revenue reproduced by the schedule: True
+needs up by 5% of output: transfer falls by 0.83 of the increase; loss 0.00478% of output (0.10% of the revenue); coarser grid 0.00478%
+needs up by 20% of output: transfer falls by 0.82 of the increase; loss 0.09533% of output (0.48% of the revenue); coarser grid 0.09533%

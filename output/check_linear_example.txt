@@ -1,0 +1,3 @@
+G = 0.0: optimal linear rate 0.68167, optimal nonlinear tax, wedge of the low type 0.23606
+G = 0.03: optimal linear rate 0.67693, optimal nonlinear tax, wedge of the low type 0.24088
+G = 0.1: optimal linear rate 0.6668, optimal nonlinear tax, wedge of the low type 0.25247

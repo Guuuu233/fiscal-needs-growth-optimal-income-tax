@@ -1,0 +1,2 @@
+Proposition 3(a), p = 100: average T' 1.7375, 0.5; average T / average c 0.24538: level condition holds, monotone condition fails
+Proposition 3(a), p = 40: average T' 1.53, 0.50013; average T / average c 0.28099: level condition holds, monotone condition fails

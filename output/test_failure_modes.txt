@@ -1,0 +1,11 @@
+certify_discrete, wrong sign for the middle type: reported as failure
+certify_discrete, box too small for the inclusion test: reported as failure
+certify_continuous, marginal rate above one: reported as failure
+certify_continuous, level condition reversed: reported as failure
+certify_continuous_mpmath, marginal rate above one: reported as failure
+certify_linear_tax, linear tax threshold too high: reported as failure
+certify_linear_tax, reference point too weak to exclude negative rates: reported as failure
+certify_upward, weights that are too flat: reported as failure
+check_two_types, wrong sign in the two-type economies: reported as failure
+check_full_problem, tolerance below solver accuracy: reported as failure
+check_identities, sign error in an identity: reported as failure

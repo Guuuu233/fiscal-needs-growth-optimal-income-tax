@@ -1,0 +1,570 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,booktabs}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=3pt}
+\pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=-1
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\C}{\mathcal C}
+\newcommand{\dd}{\,d}
+\newcommand{\Tb}{\bar T}
+\newcommand{\tb}{\bar\theta}
+\newcommand{\nl}{\underline n}
+\newcommand{\nh}{\overline n}
+\title{Fiscal Needs, Growth, and Optimal Nonlinear Income Taxation}
+\author{Dawei Liu\\[2pt] \normalsize Shanxi Normal University}
+\date{Version 1.0.0, December 2026}
+\hypersetup{pdftitle={Fiscal Needs, Growth, and Optimal Nonlinear Income Taxation},pdfauthor={Dawei Liu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent How should the income tax change when the government has to raise more revenue, and how should it change as a country grows richer? We study both questions in the Mirrlees model with separable preferences and a constant Frisch elasticity $e$. Let $T(c)=-u'(c)/u''(c)$ be absolute risk tolerance. If $T'\ge-e$ over the relevant range of consumption, higher fiscal needs weakly increase the optimal wedge (the implicit marginal tax rate) of every skill type; if $T'\le-e$, they weakly decrease it. This holds for any distribution of skills on a bounded interval, any bounded nonnegative welfare weights, changes of any size, and with bunching. The same condition does not settle the direction of the optimal linear tax. Subsistence consumption works like a fiscal need that growth dilutes: no type's wedge then rises with productivity when public spending is a constant share of output. Decreasing relative risk aversion alone is not enough. For finitely many types that are not bunched, and with strictly positive multipliers on the downward incentive constraints, we give a sufficient condition on general preferences. Two examples, verified with interval arithmetic, show that growth can raise the optimal marginal rates of some types. With two types, again without bunching and with a positive multiplier, decreasing relative risk aversion is enough as long as the spending share is at most $1/(1+e)$, and this bound cannot be relaxed.
+
+\medskip\noindent\textbf{Keywords:} optimal income taxation, fiscal needs, economic growth, comparative statics, risk aversion.\\
+\textbf{JEL codes:} H21, D82, E62, O41.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Governments that face a war, a large debt or an ageing population have to raise more revenue from the same tax base. Countries that grow face the opposite development, since spending on necessities and on basic public services takes up a smaller part of income. In both cases one would like to know how the optimal income tax responds, and in particular whether marginal rates should go up or down, and for whom.
+
+In the \citet{Mirrlees1971} model these questions are usually answered by computation. \citet[Section 2.3]{AFFS2023} write that ``[o]btaining comparative statics for how fiscal pressure affects optimal tax progressivity is challenging'' and that ``a computational analysis is required.'' \citet{FGS2026} study rising living standards. They sign the effect of growth at given allocations and taxes, and note that they ``cannot sign the fully adjusted optimal tax changes in general.'' The difficulty is familiar. The optimal rate at one income depends on the marginal utilities of everyone above it, and these depend on the rates at all other incomes.
+
+This paper gives comparative statics for the model used in these two papers: consumption and labor are separable, the Frisch elasticity of labor supply is a constant $e$, and the tax schedule is unrestricted. Write $T(c)=-u'(c)/u''(c)$ for absolute risk tolerance. The results are about skill types: the wedge of a type is the relative gap between its wage and its marginal rate of substitution, and it is the marginal tax rate at the income of this type wherever the schedule is differentiable (Section~\ref{sec:model}). They are not statements about the tax rate at a fixed income.
+
+\paragraph{Fiscal needs.} If $T'(c)\ge-e$ at all relevant consumption levels, an increase in required revenue does not lower the optimal wedge of any type, and if $T'(c)\le-e$ it does not raise any (Theorem~\ref{thm:1}). When $T'=-e$ the wedges do not move at all. If $T'\ne-e$, the changes are strict under mild regularity, except possibly at the ends of the distribution. Skills lie in a bounded interval and may have a density, atoms or both; welfare weights are bounded and nonnegative but otherwise arbitrary, with the maximin criterion included; types may be bunched, wedges may be negative, and the change in revenue may be of any size. All preferences with constant or increasing risk tolerance satisfy the first condition, so the numerical findings of the literature are not an accident of the calibration. Quadratic utility satisfies the second whenever $e<1$. The condition cannot be dropped: if $T'<-e$ around some consumption level, there are utilitarian economies in which higher needs lower every wedge below the top (Proposition~\ref{pro:1}).
+
+The reason is a comparison between neighboring types. Suppose that two people with different wages both lose the same amount of income. If $T'\ge0$, the one with the lower wage, who consumes less, suffers the larger proportional increase in marginal utility. The person with the higher wage can also make up more of the loss by working, and this pushes in the same direction, with a strength given by $e$. When $T'+e\ge0$ a general burden therefore widens the gaps in marginal utility and makes redistribution more valuable. Binding incentive constraints put neighboring types on a common indifference curve, and there the comparison is exact and involves only $T'$ over one interval of consumption. This makes it possible to go from the comparison of two types to the whole schedule.
+
+The result is special to unrestricted schedules. \citet{Ihori1980,Ihori1987} and \citet{Mirrlees2004} found the corresponding conditions for linear taxes, the first without income effects, the second for the case of no change. With income effects the local condition no longer determines the direction of the optimal linear tax. Section~\ref{sec:linear} describes an economy with constant relative risk aversion in which higher needs lower the optimal linear rate and raise the optimal nonlinear one.
+
+\paragraph{Growth.} Let productivity rise and let public spending be a constant share of output. With constant relative risk aversion optimal rates do not change \citep{FGS2026}. If utility has constant relative risk aversion in consumption above a subsistence level, subsistence is equivalent to a fiscal need that has to be met first. Growth dilutes it, and by Theorem~\ref{thm:1} no type's wedge rises (Proposition~\ref{pro:2}). This class includes the preferences that \citet{FGS2026} use, following \citet{ABM2022}.
+
+One might expect the same whenever relative risk aversion decreases with consumption. We show that this is not so. Theorem~\ref{thm:2} gives a sufficient condition for finitely many types that are not bunched and whose downward incentive constraints have strictly positive multipliers: averages of $T'$ between neighboring types must increase along the distribution and the lowest of them must not fall short of an economy-wide average of $T/c$. Proposition~\ref{pro:3} presents two economies with strictly decreasing relative risk aversion in which one of these requirements fails and growth raises the marginal rates of some types. In the second, wages have a continuous log-uniform distribution, utility is $\ln c-8/c$, all welfare weights are positive, and between a sixth and a quarter of the population face higher rates as productivity rises. Both economies are verified by computer-assisted proof. The effects are small, and most types still see their rates fall. With two types that are not bunched and a strictly positive multiplier on the downward constraint, decreasing relative risk aversion is sufficient if public spending is at most a fraction $1/(1+e)$ of output, and for every larger share there are counterexamples (Proposition~\ref{pro:4}).
+
+\paragraph{What the results are for.} The theorems describe the direction in which the optimal schedule moves. They do not say that adjusting it is worth much. In the illustration of Section~\ref{sec:numbers} a rise in needs by 5\% of output raises optimal wedges by 0.3 to 1.6 percentage points at the percentiles we report, and a government that left marginal rates alone and only cut transfers would lose about 0.005\% of output. The results are statements about the structure of optimal taxes, useful for interpreting and checking computations, rather than an argument for a particular reform.
+
+\paragraph{Related literature.} The closest results on nonlinear taxes are for preferences without income effects. \citet[Propositions 2 and 3]{BalcerSadka1982} show that when utility is a concave function $h$ of consumption net of the cost of effort and $-h''/h'$ is constant, a change in required revenue leaves everyone's gross income unchanged and shifts everyone's net income by the same amount. They obtain this on the way to a result on horizontal equity and do not study the direction of change in other cases. With utility linear in leisure, marginal rates do not depend on required revenue (\citealp{BoadwayJacquet2008} for maximin; \citealp{BrettWeymark2013} with a publicly provided input); this is the limit $e\to\infty$ of our condition. \citet{Weymark1987} and \citet{Simula2010} derive other comparative statics with quasilinear preferences. With income effects, \citet[Section 6.3]{GTW2006}, \citet{HeathcoteTsujiyama2021} and \citet{AFFS2023} report computations in which higher needs raise marginal rates, and explain them by the wider relative differences in consumption. \citet[Proposition 1]{HeathcoteTsujiyama2021} prove for logarithmic utility without income effects that lower transfers increase the distributional gains from taxation at a given schedule.
+
+For linear taxes, \citet{Ihori1980,Ihori1987} signs the effect of needs by the monotonicity of absolute risk aversion in a model without income effects, and \citet{GMS1986} prove that rates rise for some Cobb--Douglas and CES cases and simulate others. \citet{Mirrlees2004} asks when the optimal linear rate does not depend on expenditure and finds $u(c)=-(k-c)^{\kappa}$ with disutility $l^{\kappa}$, which is the case $T'=-e$. \citet{Mirrlees1994}, on commodity taxes, asks whether higher expenditure raises aggregate distortion and concludes that ``no simple intuitive principle is available.'' In the power-function schedules of \citet{HSV2017} a higher absolute level of spending lowers optimal progressivity, so that top rates can fall; with unrestricted schedules no type's wedge falls.
+
+On growth, \citet{FGS2026} prove that decreasing relative risk aversion reduces the distributional gains from taxation at given allocations and taxes, and that starting from laissez-faire and without public spending the optimal schedule becomes regressive. We add results on the full adjustment from any initial optimum, and show that the effect at given allocations does not determine it in general. In the theory of screening, \citet{ChadeSchlee2012} show that a monopolistic insurer's profit falls with the wealth of the insured under decreasing absolute risk aversion. We have not found a result on how distortions vary with wealth there. The formula for risk aversion with variable labor used in Section~\ref{sec:needs} is due to \citet{Chetty2006} and \citet{Swanson2012}.
+
+Section~\ref{sec:model} sets out the model. Section~\ref{sec:needs} states the results on fiscal needs and Section~\ref{sec:proof} proves the main theorem for finitely many types. Section~\ref{sec:growth} turns to growth, Section~\ref{sec:numbers} gives an illustration, and Section~\ref{sec:scope} discusses the scope of the results. The appendices contain the extension to general distributions, the remaining proofs and the computer-assisted steps.
+
+\section{Model}\label{sec:model}
+
+\paragraph{Types and preferences.} The wage $n$ has an arbitrary probability distribution $F$ on $[\nl,\nh]$, $0<\nl<\nh<\infty$, where $\nl$ and $\nh$ are the end points of the support. Preferences over consumption and labor are
+\[u(c)-\frac{l^{\kappa}}{\kappa},\qquad \kappa=1+\frac1e,\quad e>0 .\]
+The function $u$ is twice continuously differentiable with $u'>0>u''$, and $T(c)=-u'(c)/u''(c)$ is locally Lipschitz, which covers three times differentiable $u$ and piecewise constant relative risk aversion. Inequalities for $T'$ are understood almost everywhere. Earnings are $z=nl$. The government does not observe $n$ and solves
+\begin{equation}\label{eq:planner}\max\int U(n)\dd\Lambda(n)\quad\text{subject to}\quad\int\bigl(z(n)-c(n)\bigr)\dd F(n)\ge G\end{equation}
+and incentive compatibility, where $G$ is required revenue per person. The welfare weights are $\Lambda=s\cdot F+\sigma\delta_{\nl}$ with $s$ measurable, bounded and nonnegative, $\sigma\ge0$, and $\Lambda([\nl,\nh])>0$. The case $s=0<\sigma$ is the maximin criterion.
+
+\paragraph{Allocations.} Let $x=1/u'(c)$, $y=l^{\kappa}$, $v=u(c)$ and $C=u^{-1}$. An allocation is a number $U_0$ and a nondecreasing function $z:[\nl,\nh]\to[0,\infty)$, with
+\[y(n)=\Bigl(\frac{z(n)}{n}\Bigr)^{\kappa},\qquad U(n)=U_0+\int_{\nl}^{n}\frac{y(m)}{m}\dd m,\qquad v(n)=U(n)+\frac{y(n)}{\kappa},\]
+where $v(n)$ has to lie in the range of $u$. If types outside the support choose their preferred bundle from the closure of the menu, every incentive compatible allocation on the support takes this form, and conversely. The problem with finitely many types is included, with all its incentive constraints. In the variables $(U_0,y)$ the constraints are linear, $z$ is concave in $y$ and $C$ is convex. For $q>0$ let
+\begin{equation}\label{eq:Phi}\Phi_q(U_0,z;F,\Lambda)=q\int U\dd\Lambda+\int(z-c)\dd F .\end{equation}
+This is a strictly concave problem. Its solution is unique, up to $F$-null sets for $z$.
+
+\paragraph{Wedges and marginal tax rates.} The \emph{wedge} of type $n$ is
+\[t(n)=1-\frac{l(n)^{1/e}}{n\,u'(c(n))}=1-\frac{x(n)y(n)}{z(n)} .\]
+To relate it to the tax schedule, let $c_n(z)=C\bigl(U(n)+(z/n)^{\kappa}/\kappa\bigr)$ be the indifference curve of type $n$ at the optimum, and let $P^*(z)=z-\min_n c_n(z)$, with $n$ ranging over the support. $P^*$ is the lowest tax schedule that implements the allocation: any other schedule that does so is at least as high everywhere and equal to $P^*$ at the incomes chosen. At a chosen income $z$, let $a$ and $b$ be the lowest and highest types whose indifference curves pass through the bundle at $z$. Since the slope of $z-c_n(z)$ at a given bundle increases with $n$, the left derivative of $P^*$ at $z$ is the wedge that type $a$ has at this bundle, and the right derivative is that of type $b$. So $P^*$ is differentiable at $z$ exactly if only one type is indifferent to the bundle there, and the marginal tax rate is then the wedge of this type.
+
+The absence of bunching is enough for this if the support of $F$ is an interval: a type $n'$ that is indifferent between its own bundle and that of a type $n\ne n'$ forces all types between them to earn $z(n)$, since utility differences are integrals of $y/m$. With finitely many types it is not enough. If type $i+1$ is indifferent between its own bundle and that of type $i$, and no lower type is, the schedule has a kink at $z_i$ although nobody is bunched. The wedge $t_i$ is then the marginal rate to the left of $z_i$, while the rate to the right is the wedge that type $i+1$ would have there. If several types are bunched there is always a kink, and the wedges of these types lie between the two marginal rates.
+
+Our results are about wedges by type. Where the schedule is differentiable at the income of a type before and after a change, they are results about the marginal tax rate this type faces. If a group of types is bunched at a kink before and after a change, they give the direction of the marginal rates on both sides of the kink.
+
+\section{Fiscal needs}\label{sec:needs}
+
+\begin{theorem}\label{thm:1}
+Let $G_0<G_1$ and let some allocation have a resource surplus strictly greater than $G_1$. Suppose that the planner's problem has a solution for $G_0$ and for $G_1$ and that consumption in both solutions lies in a compact interval $I$ in the interior of the domain of $u$.
+\begin{enumerate}[label=(\roman*)]
+\item If $T'\ge-e$ on $I$, then a rise in required revenue from $G_0$ to $G_1$ does not lower any wedge: $t(n;G_1)\ge t(n;G_0)$ and $c(n;G_1)\le c(n;G_0)$ for $F$-almost all $n$, and $U(n;G_1)\le U(n;G_0)$ on the support.
+\item If $T'\le-e$ on $I$, then $t(n;G_1)\le t(n;G_0)$ for $F$-almost all $n$ and $U(n;G_1)\le U(n;G_0)$ on the support.
+\item If $T'=-e$ on $I$, then $t(n;G_1)=t(n;G_0)$ for $F$-almost all $n$.
+\end{enumerate}
+\end{theorem}
+
+The existence of solutions is a mild assumption. Under the convention on $u$ at the beginning of Section~\ref{sec:proof}, \eqref{eq:Phi} has a maximizer for every $q>0$ by Proposition~\ref{pro:approx}, and this maximizer solves the planner's problem for the surplus it generates. At atoms of $F$ the inequalities hold for the type at the atom. The inequalities are weak because some wedges may not depend on $G$. If no other type is indifferent to the bundle of the highest type, the wedge of the highest type is zero, and with a continuum of types, a positive density and no bunching so are the wedges of the highest type and, unless welfare weight is concentrated on it, of the lowest. These are properties of particular optima and not of the model. When welfare weights rise steeply with the wage, the government redistributes upward and the highest type is made to work more than without distortion. For example, let $u=\ln c$ and $e=1$, let wages of 1 and 2 be equally frequent, and let the weights on the two groups, multiplied by the $q$ of Section~\ref{sec:model}, be $.4614$ and $2.6393$. At the optimum with $G\approx.2996$ only the constraint that keeps the low type from choosing the bundle of the high type binds. The low type has a wedge of zero and the high type one of $-33.9\%$ (Appendix~\ref{app:computer}). Theorem~\ref{thm:1} covers such economies too.
+
+The change is typically strict at the other types. For finitely many types without bunching and with positive multipliers on all adjacent downward constraints this is Lemma~\ref{lem:strict} below. For a continuum, suppose that $F$ has a positive continuously differentiable density, $s$ is continuous, there is no additional point mass of welfare weight on the lowest type ($\sigma=0$), $T$ is continuously differentiable, $z'>0$ on $[\nl,\nh]$ and $T'+e>0$. Then the wedge of every interior type is differentiable in $G$ with a strictly positive derivative (Appendix~\ref{app:strict}).
+
+\paragraph{Where the condition comes from.} Consider a person with net wage $w$ and lump-sum income $I$, and let $V(w,I)$ be indirect utility. With separable preferences the absolute risk aversion of $V$ in $I$ is
+\begin{equation}\label{eq:VI}-\frac{V_{II}}{V_I}=\frac{1}{T(c)+ez}\end{equation}
+\citep{Chetty2006,Swanson2012}. At a given $I$, consumption and earnings rise one for one with each other as $w$ increases, so \eqref{eq:VI} falls with the wage exactly when $T'+e\ge0$. In that case a common loss of income raises the marginal value of income proportionally more for people with lower wages. This is \citeauthor{Ihori1980}'s condition of decreasing absolute risk aversion, carried over to preferences with income effects. The term $T'$ reflects how much more easily people with higher consumption bear a loss, the term $e$ that people with higher wages can cushion it by working. For constant relative risk aversion $\gamma$ we have $T'=1/\gamma>0$, for constant absolute risk aversion $T'=0$, and for quadratic utility $T'=-1$. What Theorem~\ref{thm:1} adds is that with an unrestricted schedule this local comparison determines the direction in which the optimal wedge of every type changes.
+
+Without the condition the conclusion can be reversed.
+
+\begin{proposition}\label{pro:1}
+Suppose that $T$ is continuously differentiable near $c_0$ and $T'(c_0)<-e$. For every $m\ge2$ and all population shares there are utilitarian economies with $m$ types and consumption close to $c_0$ in which a small increase in $G$ strictly lowers the wedge of every type except the highest.
+\end{proposition}
+
+\begin{proof}
+Let $n_i=\hat n(1+i\delta)$ with $\delta$ small, choose $\hat n$ and $\hat l$ with $u'(c_0)\hat n=\hat l^{1/e}$, and set $G=\hat n\hat l-c_0$. As $\delta\to0$ the optimum converges to that of a single type, and all consumption levels converge to $c_0$. For small $\delta$ and small changes in $G$ consumption stays where $T'<-e$. In the notation of Section~\ref{sec:proof}, $M_i=O(\delta)$ and $t_i=\C_iM_i=O(\delta^2)$. To first order the allocation therefore satisfies $\ln n+\ln u'(c)=e^{-1}\ln l$ along the types, together with the binding incentive constraints $u'(c)\dd c=y\,(d\ln n+d\ln l)$. These imply $dc>0$ and $d\ln z=u'(c)\dd c/y>0$, so nobody is bunched. With utilitarian weights the solution of the auxiliary problem of Section~\ref{sec:proof} is the optimum and all $M_i$, $i<m$, are positive (Lemma~\ref{lem:aux}), so this remains true for nearby $G$. The wedge of the highest type is zero. All weights are positive, and the claim follows from Lemma~\ref{lem:strict}.
+\end{proof}
+
+\subsection{Linear taxes}\label{sec:linear}
+
+With types in a narrow range the sign of $T'+e$ also governs the optimal linear tax, because the optimal rate is then determined to first order by the covariance of earnings with $V_I$. In general it does not. Let $u(c)=c^{1-\gamma}/(1-\gamma)$ with $\gamma=2.703$ and $e=.405$, so that $T'+e=.775$. Weights are utilitarian, 2.68\% of the population have a wage 26.42 times that of the others, and the mean wage is one. Among all linear tax rates below 100\%, negative ones included, the optimal one exceeds 67.5\% for $G=0$ and is below 67.5\% for $G=.1$. This has been verified with interval arithmetic, by bounding the derivative of welfare on $[0,1)$ and comparing welfare levels for negative rates (Appendix~\ref{app:computer}). Numerically the optimal linear rate falls from 68.2\% to 66.7\%, while the wedge of the low type under the optimal nonlinear tax rises from 23.6\% to 25.2\%.
+
+A linear tax has to use one rate for all pairs of types. Higher needs change the marginal utilities of low and high types by different amounts, but they also change how much each group earns and hence the base of the tax at given rates, and with widely dispersed types these forces can outweigh the local comparison. Theorem~\ref{thm:1} is thus not a consequence of a corresponding statement for linear taxes. Under constant relative risk aversion and utilitarian weights there is no such statement.
+
+\section{Proof of Theorem~\ref{thm:1} for finitely many types}\label{sec:proof}
+
+\subsection{Preliminaries}
+
+\paragraph{A convention.} We may assume that $u'$ takes all values in $(0,\infty)$ and that $u$ tends to $-\infty$ at the lower end of its domain. To see this, keep $u$ on $I$ and change $T$ outside $I$. For part (i) let $T$ be constant to the right of $I$ and have a constant slope in $(0,1)$ to the left; for part (ii) let it have the same constant slope $-b\le-e$ on both sides. The solutions for $G_0$ and $G_1$ still satisfy all first-order conditions, and the problem is concave, so they remain optimal.
+
+\paragraph{Prices for $G$.} The constraint in \eqref{eq:planner} binds, since $U_0$ can always be raised a little. The problem is concave and some allocation leaves the constraint slack, so there is a multiplier $1/q\ge0$. It is positive because raising $U_0$ increases welfare. The optimum for $G$ then maximizes $\Phi_q$. If $G_0<G_1$ the corresponding values satisfy $q_1<q_0$, because welfare at the maximizer of $\Phi_q$ increases with $q$ and the surplus decreases. We therefore compare maximizers of $\Phi_q$ for different $q$.
+
+\paragraph{The auxiliary problem.} Let $F$ and $\Lambda$ be concentrated on $n_1<\dots<n_m$ with $f_i>0$, and write $g_i=q\Lambda(\{n_i\})=qs_if_i$. The \emph{auxiliary problem} maximizes $\Phi_q$ subject to the additional requirement that $z(n)=z_i$ on $[n_i,n_{i+1})$. Then
+\begin{equation}\label{eq:ic}U_{i+1}=U_i+\frac{(1-R_i)y_i}{\kappa},\qquad R_i=\Bigl(\frac{n_i}{n_{i+1}}\Bigr)^{\kappa},\qquad z_i\le z_{i+1},\end{equation}
+so all adjacent downward incentive constraints bind. This problem is the building block for general distributions in Appendix~\ref{app:general}, and Section~\ref{sec:growth} uses it directly.
+
+A maximizer exists and is unique. The variables are $(U_1,y_1,\dots,y_m)$. Extend $C$ to the upper end of the range of $u$ by its limit, which may be $+\infty$, and suppose that $\Phi_q$ does not decrease along an unbounded feasible direction $(dU_1,dy)\ne0$. Since $y^{1/\kappa}$ is sublinear, $C$ is superlinear at the upper end and its slope tends to zero at the lower end, we must have $dv_i\le0$, $dy\ge0$ and $\sum g_i\dd U_i\ge0$. Hence $dU_i\le0$ for all $i$, with $dU_j=dy_j=0$ when $s_j>0$. Monotonicity of $z$ gives $dy_i=0$ for $i\le j$ and \eqref{eq:ic} then gives $dU_i=0$ for $i\le j$; for $i>j$, $0=dU_j\le dU_i\le0$. This is a contradiction, so upper level sets are bounded and a maximizer exists. No $v_i$ is at the upper end of the range of $u$, since $C'\to\infty$ there and a small reduction of $U_1$ would be an improvement. Moreover $z_1>0$, because the marginal product of $y$ is infinite at zero.
+
+\begin{lemma}\label{lem:diff}
+The solution of the auxiliary problem and its multipliers are locally Lipschitz in $q$. For almost every $q$ they are differentiable and their derivatives satisfy the linearized first-order conditions for the partition of types into groups with equal earnings that prevails at $q$.
+\end{lemma}
+\begin{proof}
+Near the solution $\Phi_q$ is twice continuously differentiable with a uniformly negative definite Hessian, and the maximizer of a strongly concave function on a polyhedron is Lipschitz in a parameter. The gradients of the constraints $z_i\le z_{i+1}$ are linearly independent, so the multipliers $\nu_i\ge0$ are unique and Lipschitz too. Take a $q$ at which everything is differentiable. If $z_{i+1}=z_i$, the nonnegative difference is at a minimum and its derivative is zero. If $z_{i+1}>z_i$, then $\nu_i=0$ in a neighborhood and its derivative is zero.
+\end{proof}
+
+The groups may change with $q$ in any way. Because solutions are Lipschitz they are integrals of their derivatives, and it is enough to sign the latter at almost every $q$.
+
+\paragraph{First-order conditions.} Let $M_i=\sum_{j>i}(x_jf_j-g_j)$. Optimality of $U_1$ gives $M_0=0$, and $M_m=0$ by definition. Take a group $a,\dots,b$ with common earnings $z$, common $x$ and $c$, and mass $f=\sum_{i=a}^bf_i$. Inside the group $y_{i+1}=R_iy_i$. Let $y_b^+=R_by_b$ be the value of $y$ that type $b+1$ would have at earnings $z$; for $b=m$ use any fictitious $n_{m+1}>n_m$. Summing the conditions $f_i(z-xy_i)=(y_i-R_iy_i)M_i$, corrected for the multipliers, over the group and summing by parts gives
+\begin{equation}\label{eq:foc}zf=y_aM_{a-1}-y_b^+M_b+\sum_{i=a}^{b}g_iy_i .\end{equation}
+Define $\C=(y_a-y_b^+)/(zf)>0$, $t_a=1-xy_a/z$, $t_b^+=1-xy_b^+/z$, $\Gamma_a=\sum g_i(y_i-y_b^+)/(zf)\ge0$ and $\Gamma_b=\sum g_i(y_a-y_i)/(zf)\ge0$. Since $M_b=M_{a-1}+\sum g_i-xf$, \eqref{eq:foc} is equivalent to
+\begin{equation}\label{eq:M}\C M_{a-1}=t_b^+-\Gamma_a,\qquad \C M_b=t_a+\Gamma_b .\end{equation}
+
+\paragraph{Linearization.} Let $q$ fall, with $\varepsilon=-d\ln q>0$, and write $B=u'(c)T(c)$, $w_i=-dU_i$, $\xi=-d\ln x$, $d\ln y=(1+e)\eta$, so that $d\ln z=e\eta$, and $N_i=-dM_i$. Within a group $\xi$ and $\eta$ are common. As $dv=-B\xi$, \eqref{eq:ic} yields
+\begin{equation}\label{eq:lin}w_i=B\xi+ey_i\eta,\quad w_i^+:=B\xi+ey_i^+\eta=w_{i+1},\quad N_b=N_{a-1}-xf\xi+\varepsilon\sum g_i,\quad N_0=N_m=0,\end{equation}
+where $y_i^+=R_iy_i$, and \eqref{eq:foc} becomes
+\begin{equation}\label{eq:linfoc}\begin{aligned}zf\eta&=(y_a-y_b^+)N_{a-1}+xf\xi y_b^++\varepsilon\sum g_i(y_i-y_b^+)\\&=(y_a-y_b^+)N_b+xf\xi y_a-\varepsilon\sum g_i(y_a-y_i).\end{aligned}\end{equation}
+The wedge satisfies $d\ln\frac1{1-t_i}=\xi-\eta$ for every type of the group. Put $p=\xi-\varepsilon$, $h=\eta-\varepsilon$, $E_i=\varepsilon M_i-N_i$, $D(y)=B+ey$ and
+\[\rho(y)=\frac{B\xi+ey\eta}{D(y)}-\varepsilon=\theta p+(1-\theta)h,\qquad\theta=\frac B{D(y)},\]
+and write $\rho_a=\rho(y_a)$, $\rho_b^+=\rho(y_b^+)$, $K_a^-=E_{a-1}+\rho_aM_{a-1}$ and $K_b^+=E_b+\rho_b^+M_b$. From \eqref{eq:M}--\eqref{eq:linfoc},
+\begin{gather}\label{eq:E}\C E_{a-1}=p(1-t_b^+)-h,\qquad\C E_b=p(1-t_a)-h,\qquad E_b-E_{a-1}=xfp,\\\label{eq:K}\begin{aligned}\C K_a^-&=(p-h)\bigl[1-(1-\theta_a)t_b^+\bigr]-\rho_a\Gamma_a,\\\C K_b^+&=(p-h)\bigl[1-(1-\theta_b^+)t_a\bigr]+\rho_b^+\Gamma_b.\end{aligned}\end{gather}
+Both brackets are positive because $t_a,t_b^+<1$. Moving up through a group, $y$ falls and $\theta$ rises, so $\rho$ moves monotonically from $\rho_a$ to $\rho_b^+$ in the direction of $p$.
+
+\paragraph{From one group to the next.} Let type $b$ be the last in its group and $b+1$ the first in the next. $M$, $E$ and $w$ are the same on both sides. $D$ changes from $D_b^+=B_b+ey_b^+$ to $D_{b+1}=B_{b+1}+ey_{b+1}$. The two bundles lie on the same indifference curve of type $b+1$. Along it $dv=dy/\kappa$ and $dB=(T'-1)\dd v$, and $e\kappa=1+e$, so
+\begin{equation}\label{eq:key}D_{b+1}-D_b^+=\int_{c_b}^{c_{b+1}}\bigl(T'(c)+e\bigr)u'(c)\dd c .\end{equation}
+If $T'+e\ge0$, $D$ does not fall. As $w>0$ by Lemma~\ref{lem:w} below, $w/D$ does not rise, that is
+\begin{equation}\label{eq:rho}\rho_{b+1}\le\rho_b^+ .\end{equation}
+Here $w/D$ is the proportional increase in marginal utility if the person loses $w$ units of utility at an unchanged wedge. Identity \eqref{eq:key} is the comparison of neighbors described in the introduction.
+
+\subsection{The argument}
+
+\begin{lemma}\label{lem:finite}
+Let $q$ fall from $q_0$ to $q_1$ in the auxiliary problem. If $T'\ge-e$ on the range of optimal consumption, the utility and consumption of every type fall strictly and no wedge falls. If $T'\le-e$, the utility of every type falls strictly and no wedge rises.
+\end{lemma}
+
+By Lemma~\ref{lem:diff} we have to show, at almost every $q$, that $w_i>0$ for all $i$ and that $p\ge h$ in every group.
+
+\begin{lemma}\label{lem:w}
+$w_i>0$ for all $i$, and $w_m^+>0$.
+\end{lemma}
+\begin{proof}
+Consider one group.
+
+\emph{Moving up.} If $w_a\le0$ and $N_{a-1}\ge0$, then $w_b^+\le0$ and $N_b\ge0$. Indeed, $\xi>0$ would imply $\eta>0$ by the first line of \eqref{eq:linfoc} and hence $w_a>0$, so $\xi\le0$. If $\eta\le0$, $w_b^+\le0$ is immediate; if $\eta>0$, $w_b^+\le w_a\le0$. Also $N_b=N_{a-1}-xf\xi+\varepsilon\sum g_i\ge0$, with equality only if $N_{a-1}=0$, $\xi=0$ and $g_i=0$ in the group.
+
+\emph{Moving down.} If $w_b^+\le0$ and $N_b\le0$, then $w_a\le0$ and $N_{a-1}\le0$. The second line of \eqref{eq:linfoc} gives $zf\eta\le xf\xi y_a$. If $\xi<0$, then $\eta<0$, $w_a<0$ and $N_{a-1}=N_b+xf\xi-\varepsilon\sum g_i<0$. If $\xi\ge0$, $w_b^+\le0$ forces $\eta\le0$, so $w_a\le w_b^+\le0$, and by the first line $(y_a-y_b^+)N_{a-1}=zf\eta-xf\xi y_b^+-\varepsilon\sum g_i(y_i-y_b^+)\le0$, with equality only if $\xi=\eta=0$ and $g_i=0$ in the group, in which case $N_b=0$.
+
+Within a group $w$ is monotone. If the lemma fails, $w\le0$ at an end of some group. If $N\ge0$ there, moving up to $N_m=0$ shows that $N=0$ at that point and all $g_i$ above it vanish. If $N\le0$, moving down to $N_0=0$ shows the same for all $g_i$ below it. As $N=0$ in either case, both conclusions apply, and all $g_i$ vanish, contrary to $\Lambda\ne0$.
+\end{proof}
+
+Now let $T'+e\ge0$, so that \eqref{eq:rho} holds.
+
+\emph{Step 1: $E_i\ge0$ for all $i$.} By \eqref{eq:E}, $E$ is monotone within a group, so it suffices to look at the ends of groups. $E_0=E_m=0$. If some value is negative, let $E_b$ be the first. Then $E_{a-1}\ge0$, so $p<0$ by \eqref{eq:E}, $h\le p(1-t_b^+)<0$ and $\rho_b^+<0$. The next group is entered with $E<0$ and $\rho<0$. Whenever a group is entered with $E_{a-1}<0$ and $\rho_a\le0$, \eqref{eq:E} gives $h>p(1-t_b^+)$. If $p\ge0$, then $h>0$ and $\rho_a>0$, a contradiction; so $p<0$ and $E_b<E_{a-1}<0$. If $h\le0$, then $\rho_b^+<0$. If $h>0$, then $B\,p+ey_b^+h<B\,p+ey_ah\le0$, and again $\rho_b^+<0$. Continuing in this way we reach $E_m<0$, a contradiction.
+
+\emph{Step 2: $p\ge h$ in every group.} Suppose $p<h$ in some group. Then $\rho_a>\rho_b^+$.
+
+If $\rho_b^+\le0$, the second line of \eqref{eq:K} gives $K_b^+<0$. As $E_b\ge0$, this means $\rho_b^+<0<M_b$. In the next group $\rho_{b+1}\le\rho_b^+<0$ and $K_{b+1}^-=E_b+\rho_{b+1}M_b\le K_b^+<0$. The term $-\rho\,\Gamma$ in the first line of \eqref{eq:K} is nonnegative there, so $p<h$ in the next group as well, $\rho$ falls further within it, and the second line gives $K^+<0$ at its end. Continuing upward we get $K_m^+<0$, which contradicts $E_m=M_m=0$.
+
+If $\rho_b^+>0$, then $\rho_a>0$ and the first line of \eqref{eq:K} gives $K_a^-<0$, so $M_{a-1}<0$. At the end of the previous group $\rho^+\ge\rho_a>0$ and $K^+=E_{a-1}+\rho^+M_{a-1}\le K_a^-<0$. The term $\rho^+\Gamma$ in the second line of \eqref{eq:K} is nonnegative, so $p<h$ in the previous group, $\rho$ is larger still at its beginning and $K^-<0$ there. Continuing downward we get $K_1^-<0$, which contradicts $E_0=M_0=0$.
+
+Hence $\xi\ge\eta$ in every group, and since $B\xi+ey_i\eta=w_i>0$, $\xi>0$. If $T'+e\le0$, inequality \eqref{eq:rho} is reversed. The same two steps with the signs of $E$, $p$, $h$, $\rho$ and $K$ reversed show $p\le h$. This proves Lemma~\ref{lem:finite}.\qed
+
+\medskip
+Theorem~\ref{thm:1} is obtained in Appendix~\ref{app:general} by approximating $F$ and $\Lambda$ with finitely many types and passing to the limit. Lemma~\ref{lem:finite} holds for each approximating economy without any assumption on bunching or on the sign of wedges, which is why none is needed in the theorem.
+
+\begin{lemma}\label{lem:strict}
+Suppose that at some $q$ no two types have the same earnings and that $\int_{c_i}^{c_{i+1}}(T'+e)u'\dd c$ is positive for every $i<m$, or negative for every $i<m$. Then the derivative of every wedge below the top with respect to $q$ is nonzero, except that of the lowest type if its welfare weight is zero, whose wedge is always $1-1/R_1$.
+\end{lemma}
+\begin{proof}
+Take the positive case. Suppose $p=h$ for some $i<m$. Then $\rho_i=\rho_i^+=p$ and $K_i^+=0$, so $E_i=-pM_i$, while $\C K_i^-=-p\,\Gamma_i$ with $\Gamma_i$ proportional to $g_i$. Two facts follow from \eqref{eq:E}. (A) $E_j=0$ and $\rho_{j+1}<0$ cannot occur together for $j<m$: they would give $h=p(1-t^+)$, $p<0$ and $E_{j+1}<0$. (B) $E_j=0$ and $\rho_j^+>0$ cannot occur together for $j\ge1$: they would give $p>0$ and $E_{j-1}<0$. Inequality \eqref{eq:rho} is now strict.
+
+If $p=0$, then $E_i=0$ and $\rho_{i+1}<\rho_i^+=0$, contradicting (A). If $p<0$, then $M_i\ge0$. For $M_i=0$ we have $E_i=0$, contradicting (A). For $M_i>0$, $K_{i+1}^-<K_i^+=0$ and $\rho_{i+1}<0$, so \eqref{eq:K} gives $p<h$ for type $i+1$, a contradiction. If $p>0$, then $M_i\le0$, and $M_i=0$ contradicts (B). Let $M_i<0$. For $i\ge2$ we have $\rho_{i-1}^+>p>0$. If $M_{i-1}<0$, then $K_{i-1}^+<K_i^-\le0$ and \eqref{eq:K} gives $p<h$ for type $i-1$, a contradiction. If $M_{i-1}\ge0$, then $K_i^-\ge0$, hence $K_i^-=0$ and $E_{i-1}=0$, contradicting (B). For $i=1$, $K_1^-=0$ gives $g_1=0$, and then \eqref{eq:M} gives $t_1=1-y_1/y_1^+=1-1/R_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:aux}
+Let the solution of the auxiliary problem have $z_1<\dots<z_m$. It solves the planner's problem with all incentive constraints if and only if $M_i\ge0$ for all $i<m$. If $s_i$ is nonincreasing in $i$, then $M_i>0$ for all $i<m$.
+\end{lemma}
+\begin{proof}
+The problem is concave with linear constraints in $(U,y)$, and adjacent constraints imply all others. The auxiliary solution satisfies the first-order conditions with $M_i$ as the multiplier of the downward constraint between $i+1$ and $i$, and the upward constraints are slack because $z_i<z_{i+1}$. So $M_i\ge0$ is sufficient. If $M_i<0$, giving all types above $i$ a little more utility changes $\Phi_q$ at the rate $-M_i>0$. If $z_1<\dots<z_m$, consumption and $x_i$ increase strictly by \eqref{eq:ic}. If in addition $s_i$ is nonincreasing, $x_i-qs_i$ increases strictly, and as $\sum(x_i-qs_i)f_i=0$ its upper partial sums are positive.
+\end{proof}
+
+\section{Growth}\label{sec:growth}
+
+Let all wages be multiplied by $a$ and let $a$ increase. Two cases are of interest: $G$ stays constant, or $G$ is a constant share $k$ of output $Y=\int z\dd F$. In the second case the planner takes $G$ as given when choosing the schedule, as in \eqref{eq:planner}, and we compare economies in which this given $G$ equals $kY$ at the optimum. The planner thus does not count on lower spending if the tax discourages output. If spending were tied to output within the planner's problem, the constraint would be $\int c\dd F\le(1-k)\int z\dd F$. This is a problem without public spending in which all wages are multiplied by $1-k$, and the results below for $k=0$ apply to it. Spending that keeps pace with output is the usual benchmark, since with constant relative risk aversion it leaves optimal wedges unchanged \citep{FGS2026}.
+
+\subsection{Subsistence consumption}
+
+\begin{proposition}\label{pro:2}
+Let $u(c)=(c-\bar c)^{1-\gamma}/(1-\gamma)$, or $\ln(c-\bar c)$ if $\gamma=1$, and suppose that the optimum has $c(n)>\bar c$ for all $n$ and all $a$ considered. Optimal wedges depend on $(a,G,\bar c)$ only through
+\[\Gamma=\frac{G+\bar c}{a^{(1+e)/(1+\gamma e)}},\]
+and no wedge falls when $\Gamma$ rises. Consequently growth does not raise any wedge if $G$ is constant and $G+\bar c>0$, or if $G=kY$ with $0\le k<1$ and $\bar c>0$.
+\end{proposition}
+\begin{proof}
+With $\hat c=c-\bar c$ the resource constraint is $\int(z-\hat c)\dd F=G+\bar c$ and utility has constant relative risk aversion in $\hat c$. Let $\mu=a^{(1+e)/(1+\gamma e)}$ and substitute $\hat c=\mu\hat c_1$, $l=(\mu/a)l_1$. Because $\mu^{1-\gamma}=(\mu/a)^{\kappa}$, utility is multiplied by a constant (for $\gamma=1$ a constant is added), incentive constraints are unchanged and required revenue becomes $\Gamma$. As $T'=1/\gamma>0$, Theorem~\ref{thm:1} applies to $\Gamma$. If $G=kY$, then $\Gamma-kY_1(\Gamma)=\bar c/\mu$, where $Y_1(\Gamma)=\Gamma+C_1(\Gamma)$ and total consumption $C_1$ does not increase with $\Gamma$ by Theorem~\ref{thm:1}. So the left side, $(1-k)\Gamma-kC_1(\Gamma)$, is strictly increasing, and $\Gamma$ falls as $a$ rises.
+\end{proof}
+
+A subsistence requirement has to be paid for before anything can be redistributed, just like public spending. A richer economy finds both easier to pay. The proposition allows any distribution of skills on a bounded interval, any bounded weights, and bunching, like the theorem on which it rests. Preferences over many goods of the intertemporally aggregable form in \citet{ABM2022} have $T=(c-A)/\gamma$ in terms of total spending, where $A$ depends on prices, so the result covers their use in \citet{FGS2026}.
+
+\subsection{General preferences}
+
+For general $u$ we work with finitely many types and consider an optimum at which
+\begin{equation}\label{eq:regular}z_1<\dots<z_m\qquad\text{and}\qquad M_i>0\text{ for all }i<m ,\end{equation}
+so that nobody is bunched and the adjacent downward incentive constraints bind with positive multipliers. By Lemma~\ref{lem:aux} this is the solution of the auxiliary problem of Section~\ref{sec:proof}. The inequalities in \eqref{eq:regular} are strict and the auxiliary solution is continuous, so they also hold for productivity levels nearby, and the set of binding constraints does not change. Where some $M_i$ is zero, a small change in productivity can make the constraint slack or bring an upward constraint into play, and the derivatives computed below need not be those of the optimum. With nonincreasing weights, the utilitarian case included, only $z_1<\dots<z_m$ has to be assumed. Define for neighboring types
+\[\Delta u_i=u(c_{i+1})-u(c_i),\qquad\Tb_i=\frac1{\Delta u_i}\int_{c_i}^{c_{i+1}}T'(c)u'(c)\dd c,\]
+the average of $T'$ between the consumption levels of types $i$ and $i+1$, and
+\[\tb=\frac{\sum_if_iT(c_i)}{\sum_if_ic_i} .\]
+Relative risk aversion is decreasing if and only if $T(c)/c$ is increasing.
+
+\begin{theorem}\label{thm:2}
+Consider an optimum that satisfies \eqref{eq:regular}. Suppose that $\Tb_i+e>0$ for all $i<m$ and that $\Tb_1\le\dots\le\Tb_{m-1}$. Suppose also that either
+\begin{enumerate}[label=(\alph*)]
+\item $G=kY$ with $k$ constant, $0\le k<1$, $\Tb_1\ge\tb$ and $k\le(e+\Tb_1)/(1+e)$, or
+\item $G\ge0$ is constant and $\Tb_1\ge\sum_if_iT(c_i)/Y$.
+\end{enumerate}
+Then all wedges are differentiable in productivity and none increases: $dt_i/d\ln a\le0$ for all $i$. If instead $\Tb_1\ge\dots\ge\Tb_{m-1}$, if the inequality between $\Tb_1$ and the average is reversed, and if in case (a) $k\le(e+\Tb_{m-1})/(1+e)$, then $dt_i/d\ln a\ge0$ for all $i$.
+\end{theorem}
+
+The $\Tb_i$ are nondecreasing if $T$ is convex. For larger changes the conclusion follows by integration as long as the assumptions, \eqref{eq:regular} included, hold along the path. The proof is in Appendix~\ref{app:growth}. There are two requirements, one on how $T'$ varies along the distribution and one on its level at the bottom. A rise in productivity is like a gift of consumption in proportion to $c$. It lowers the shadow value of public funds by an economy-wide average, and it lowers the marginal utility gap between types $i$ and $i+1$ by an amount that depends on $\Tb_i$. Where the second effect falls short of the first, the group experiences something like additional fiscal pressure, and Theorem~\ref{thm:1} suggests that its rates should rise.
+
+\begin{proposition}\label{pro:3}
+There are economies with strictly decreasing, real analytic relative risk aversion in which an increase in productivity raises the optimal marginal rate or wedge of some types:
+\begin{enumerate}[label=(\alph*)]
+\item with three types, utilitarian weights and $G=0$;
+\item with a uniform distribution of $\ln n$, continuous and positive welfare weights, $G/Y$ constant, no bunching, marginal rates in $[0,1)$ and convex $T$.
+\end{enumerate}
+\end{proposition}
+
+\paragraph{Example (a).} Let $e=1$, wages $1$, $4$, $15$ with population shares $.96$, $.03$, $.01$, and
+\[u'(c)=r^{-5}(1+r^p)^{3/p},\qquad r=c/1.139 .\]
+Relative risk aversion is $2+3/(1+r^p)$ and falls from 5 to 2, faster the larger is $p$. For $p=100$ the wedges of the three types are $.128070$, $.710577$ and $0$. When productivity rises by 1\%, the wedge of the lowest type falls by $.000856$ and that of the middle type rises by $.000347$. For $p=40$ the changes are $-.000688$ and $+.000261$. Here the condition on the level holds, with $\tb=.25$ and $\Tb_1=1.74$ for $p=100$, but $\Tb_2=.50$ is smaller than $\Tb_1$. Risk tolerance increases mostly between the consumption levels of the two lower types. As the poor get richer they reduce their hours most, the information rents of the other two types, which stem from these hours, grow slowly, and between them it is as if they had been asked to pay more.
+
+\paragraph{Example (b).} Let $u(c)=\ln c-8/c$, the sum of logarithmic utility and a multiple of utility with relative risk aversion 2. Then $T(c)=c(c+8)/(c+16)$ is strictly convex, $T'$ rises from $1/2$ to $1$ and relative risk aversion $1+8/(c+8)$ falls. Let $\ln n$ be uniform on $[0,3.5]$, so that the highest wage is 33 times the lowest. We choose the optimal schedule
+\[t(n)=.4\sin\bigl(\pi\ln n/3.5\bigr)\]
+and $c(\nl)=2$, and recover the welfare weights and $G/Y$ from the first-order conditions. Table~\ref{tab:cont} and Figure~\ref{fig:cont} show the results. For $e=.3$ the marginal rates of about a quarter of the population, those with wages between 1.012 and 2.426 times the lowest, increase with productivity. The economy satisfies all assumptions under which \citet{FGS2026} show that growth at given allocations and taxes reduces the distributional gains from taxation by more than the efficiency costs. Since $T$ is convex, the analogue of the first requirement of Theorem~\ref{thm:2} holds. The analogue of the second fails: $T'(c(\nl))=.605$, while average $T$ over average $c$ is $.72$ and $.71$. The implied weights rise with the wage, from about $.44$ to about $21.6$ after multiplication by $q$. For comparison, the weights that would make this allocation of consumption optimal without redistribution, $1/u'(c)$, rise from $.40$ to about $24$. The example thus describes a government with a moderate taste for redistribution.
+
+\begin{table}[t]\centering\small
+\caption{Growth in example (b)}\label{tab:cont}
+\begin{tabular}{lcccccc}\toprule
+& & \multicolumn{2}{c}{marginal rate rises} & \multicolumn{2}{c}{$dt/d\ln a$ at} & largest rise if\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+$e$ & $G/Y$ & wages & \% of types & $n=1.42$ & $n=5.75$ & $a$ rises by 30\%\\\midrule
+.5 & .207 & 1.012--1.877 & 17.6 & $+.0081$ & $-.0461$ & .24 points\\
+.3 & .184 & 1.012--2.426 & 25.0 & $+.0212$ & $-.0445$ & .58 points\\\bottomrule
+\end{tabular}
+\caption*{\footnotesize The intervals, with ends and shares rounded inward, and the signs of the derivatives are certified; outside them, up to three grid steps of undecided sign, the rate falls. The last column is an ordinary numerical solution of the nonlinear problem.}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=.98\textwidth]{figures/fig1_example.pdf}
+\caption{Example (b), $e=.3$. Panel (a): optimal marginal tax rates. Panel (b): change after a rise in productivity by 10\% and 30\%, with welfare weights and $G/Y$ held constant (numerical solution).}\label{fig:cont}
+\end{figure}
+
+What is proved rigorously about the two examples is the following. In (a) the first-order conditions are solved exactly inside small boxes for both productivity levels, and concavity makes the solutions global optima. In (b) the baseline is optimal, the linearized problem has a unique solution, and the derivative of the marginal rate with respect to productivity is positive on the intervals in the table, so that a sufficiently small rise in productivity increases the rates there. The effects of a 10\% or 30\% rise are numerical solutions. Appendix~\ref{app:computer} has the details.
+
+Example (a) shows that the monotonicity of $\Tb_i$ cannot be dropped from Theorem~\ref{thm:2}. The economies constructed next show the same for the condition on the level.
+
+\begin{proposition}\label{pro:4}
+Let there be two types, let the optimum satisfy \eqref{eq:regular}, that is, $z_1<z_2$ and $M_1>0$, and let relative risk aversion be decreasing.
+\begin{enumerate}[label=(\alph*)]
+\item If $G=kY$ with $0\le k\le1/(1+e)$, then $dt_1/d\ln a\le0$.
+\item The same holds if $G$ is constant and $0\le G<Y$.
+\item The bound in (a) cannot be relaxed. For every $e>0$ and $k\in(1/(1+e),1)$ there are real analytic preferences with strictly decreasing relative risk aversion and two-type economies with positive weights and $G=kY$ in which $dt_1/d\ln a>0$. The preferences can be chosen so that $\Tb_1\ge1$, in which case the condition $\Tb_1\ge\tb$ is the only one in Theorem~\ref{thm:2}(a) that fails.
+\end{enumerate}
+\end{proposition}
+
+Under \eqref{eq:regular} the wedge of the high type is zero. The proof is in Appendix~\ref{app:two}. With two types there is one gap, and the direction of change depends on the sign of $\Tb_1-\tb$. If public spending is large relative to output, total consumption is small relative to the earnings of the high type, the share of this type in it is large relative to its information rent, and $\tb$ is then dominated by risk tolerance at high consumption.
+
+\section{An illustration}\label{sec:numbers}
+
+To give an idea of magnitudes, let $\ln n$ be the sum of a normal variable with standard deviation $.5$ and an exponential variable with parameter 2, cut off at the 1st and the 99.99th percentile. This gives a lognormal body and a Pareto tail with parameter 2 over most of the upper range. Weights are utilitarian and $G$ is initially 20\% of output. We solve the problem with 400 types.
+
+\begin{figure}[t]\centering
+\includegraphics[width=.74\textwidth]{figures/fig2_needs.pdf}
+\caption{Change in the optimal wedge when required revenue rises by 5\% of output, $e=.3$. In the two lower cases $T(c)=.3(b-c)$ and $T(c)=b-c$, with mean consumption at 54\% of $b$. The wedge of the highest type is zero in all three economies.}\label{fig:needs}
+\end{figure}
+
+\begin{table}[t]\centering\small
+\caption{Higher fiscal needs and growth: wedges by percentile of the wage distribution}\label{tab:calib}
+\begin{tabular}{llrrrrrr}\toprule
+& & 5th & 25th & 50th & 75th & 95th & 99th\\\midrule
+\multicolumn{8}{l}{\emph{$G$ rises by 5\% of initial output}}\\
+$\gamma=1$, $e=.3$ & initial wedge, \% & 42.5 & 49.2 & 52.8 & 57.4 & 66.8 & 72.4\\
+& change, points & 1.55 & 1.33 & 1.12 & .89 & .54 & .33\\
+$\gamma=1$, $e=.5$ & initial wedge, \% & 39.2 & 45.4 & 48.4 & 52.4 & 61.3 & 66.7\\
+& change, points & 1.64 & 1.37 & 1.13 & .87 & .51 & .30\\
+$\gamma=2$, $e=.3$ & initial wedge, \% & 56.5 & 62.6 & 65.5 & 69.2 & 77.0 & 81.5\\
+& change, points & 1.38 & 1.14 & .96 & .76 & .47 & .30\\
+$\gamma=2$, $e=.5$ & initial wedge, \% & 53.9 & 59.3 & 61.5 & 64.6 & 71.9 & 76.4\\
+& change, points & 1.46 & 1.19 & .98 & .76 & .46 & .29\\\midrule
+\multicolumn{8}{l}{\emph{Productivity rises by a factor of 2.5, subsistence consumption, $G/Y=.2$}}\\
+$\gamma=1$, $e=.3$ & initial wedge, \% & 49.9 & 55.4 & 57.9 & 61.4 & 69.2 & 73.8\\
+& change, points & $-4.72$ & $-3.90$ & $-3.22$ & $-2.50$ & $-1.47$ & $-.88$\\
+$\gamma=2$, $e=.5$ & initial wedge, \% & 61.2 & 65.2 & 66.3 & 68.3 & 74.2 & 77.9\\
+& change, points & $-3.65$ & $-2.92$ & $-2.39$ & $-1.85$ & $-1.11$ & $-.71$\\\bottomrule
+\end{tabular}
+\caption*{\footnotesize Constant relative risk aversion $\gamma$, in the lower part in consumption above a subsistence level equal to a quarter of initial mean consumption. The numbers refer to the economy with 400 types. With a continuum of types initial wedges are up to .6 points higher or .2 points lower ($\gamma=1$, $e=.5$).}
+\end{table}
+
+Table~\ref{tab:calib} reports the results. Higher needs raise all wedges below the top, by about a point or more up to the median and by less above it. The transfer to the lowest type falls by 69\% to 79\% of the additional revenue per person. The schedule becomes flatter in the sense that rates rise most for low earners. \citet{AFFS2023} find the same pattern for Germany. An increase in all wedges is therefore not the same as an increase in progressivity.
+
+Figure~\ref{fig:needs} compares preferences on the two sides of the dividing line and on it. With quadratic utility and $e=.3$, higher needs lower the wedges by up to half a point, and with $T'=-.3$ they leave them unchanged.
+
+The welfare gain from adjusting the schedule is small. For $\gamma=1$ and $e=.5$, suppose that the government keeps marginal rates as a function of income unchanged and meets the higher need by reducing the transfer alone. We compute the cost of this policy for a continuum of types. With 400 types the schedule has a kink at every income chosen by a type below the top, whereas here it is differentiable except at the bottom, where less than .1\% of types are bunched (Appendix~\ref{app:computer}). Measured by the additional revenue that would reduce welfare by as much under full adjustment, the loss is .005\% of output when needs rise by 5\% of output and .095\% when they rise by 20\%. Near an optimum, losses from not adjusting are of second order.
+
+\section{Scope}\label{sec:scope}
+
+The results rest on several assumptions that matter. Wages lie in a bounded interval, consumption is interior and welfare weights are bounded, nonnegative and fixed; we have no result for unbounded Pareto tails or for weights that react to the change. Theorem~\ref{thm:2} is for finitely many types and excludes bunching and changes in the set of binding incentive constraints.
+
+The Frisch elasticity is constant. If it varies with hours, the local comparison behind \eqref{eq:VI} involves its derivative, and the sign can differ even for logarithmic utility. Labor supply responds along the intensive margin only. In a model with participation decisions the government may want to subsidize work at the bottom more when resources become scarce, and participation tax rates there can fall. The model is static, and preferences are separable, which excludes the Cobb--Douglas and CES cases of \citet{GMS1986}.
+
+The statements are about types. The change of the marginal rate at a given income also reflects that people move along the schedule, and where the schedule is steep the two can have opposite signs.
+
+Finally, the examples in Proposition~\ref{pro:3} show that a general claim is false. They do not show that growth should raise marginal rates in economies like the calibrated ones, where we find that it lowers them.
+
+\appendix
+\section{General distributions}\label{app:general}
+\setcounter{equation}{0}\renewcommand{\theequation}{A.\arabic{equation}}\renewcommand{\theHequation}{A.\arabic{equation}}
+
+We use the convention at the beginning of Section~\ref{sec:proof}.
+
+\begin{lemma}\label{lem:bounds}
+Fix $\nl$, $\nh$, $u$, a compact interval for $q$, $\omega>0$ and $S$. Consider auxiliary problems with types in $[\nl,\nh]$ that include both end points, $\sum f_i=1$, $s_i\le S$ for $i\ge2$ and $\sum s_if_i=\omega$. There is a compact set that contains $U_1$, all $z_i$ and all $v_i$ for all solutions, and in it the $v_i$ stay away from the ends of the range of $u$.
+\end{lemma}
+\begin{proof}
+Let $\hat v(x)$ be the value of $u$ at which $1/u'=x$. Since $\sum x_if_i=q\omega$ and $c$ increases with the type, $x_1\le q\omega$ and $U_1<v_1\le\hat v(q\omega)$.
+
+\emph{Upper bound.} Represent the allocation by a continuous curve in the $(z,v)$ plane: $V(Z)=U_{i+1}+(Z/n_{i+1})^{\kappa}/\kappa$ for $Z\in[z_i,z_{i+1}]$, $i=0,\dots,m-1$, with $z_0=0$. It equals $v_i$ at $z_i$ and $v_{i+1}$ at $z_{i+1}$. Cap earnings at some $Z<z_m$, replacing $z_j$ by $\min(z_j,Z)$ and leaving $U_1$ unchanged, and let $X$ be the value of $1/u'$ at $V(Z)$. For a capped type $v_j-V(Z)=(U_j-U_j')+(z_j^{\kappa}-Z^{\kappa})/(\kappa n_j^{\kappa})$, where $U_j'$ is its utility under the cap and both terms are nonnegative. By convexity of $C$, $\Phi_q$ changes by at least
+\[\sum f_j\Bigl\{(X-qS)(U_j-U_j')+(z_j-Z)\bigl[XZ^{\kappa-1}\nh^{-\kappa}-1\bigr]\Bigr\},\]
+summed over capped types, of which the lowest is type 2 or higher if $Z\ge z_1$; if $Z<z_1$ the loss of type 1 has only the second component. At an optimum this cannot be positive, so $X\le\max\{qS,\nh^{\kappa}Z^{1-\kappa}\}$ at every $Z\le z_m$, by continuity also at $z_m$. Choose $\zeta>0$ with $\hat v(q\omega)+\zeta^{\kappa}/(\kappa \nl^{\kappa})\le\hat v(2q\omega)$. For $Z<\zeta$ we have $V(Z)\le U_1+\zeta^{\kappa}/(\kappa \nl^{\kappa})$ and $X\le2q\omega$. For $Z\ge\zeta$ we have $X\le\max\{qS,\nh^{\kappa}\zeta^{1-\kappa}\}$. So all $v_i$ are below a bound $\bar v$ in the interior of the range of $u$ that depends only on the fixed quantities.
+
+\emph{Lower bound.} Let $\varrho=(\nh/\nl)^{\kappa}$. From $U_m-U_1\le(\varrho-1)y_m/\kappa$ and $U_m+y_m/\kappa\le\bar v$ we get $U_i\le U_m\le[(\varrho-1)\bar v+U_1]/\varrho$ for all $i$. Also $y_i\le\kappa(\bar v-U_1)$ and $c_i\ge C(U_1)$, so
+\[\Phi_q\le q\omega\,\frac{(\varrho-1)\bar v+U_1}{\varrho}+\nh\bigl[\kappa(\bar v-U_1)\bigr]^{1/\kappa}-C(U_1).\]
+As $U_1\to-\infty$ the first term tends to $-\infty$ linearly and the others are $o(|U_1|)$, because $\kappa>1$ and $C'\to0$ at the lower end. The value of the problem is bounded below by that of a fixed allocation. Hence $U_1$ is bounded below, and with it $v_i\ge U_1$; $y_i$ and $z_i$ are bounded above.
+\end{proof}
+
+\begin{proposition}\label{pro:approx}
+$\Phi_q(\cdot\,;F,\Lambda)$ has a maximizer $(U_0^*,z^*)$, with $z^*>0$ and $x^*>0$ $F$-almost everywhere and $v^*$ in a compact subset of the interior of the range of $u$. There are economies $(F_N,\Lambda_N)$ with finitely many types that satisfy the assumptions of Lemma~\ref{lem:bounds}, and random variables $X_N\to X$ almost surely, where $X$ has distribution $F$ and $F_N$ is a mixture of the law of $X_N$ with weight $1-1/N$ and another distribution with weight $1/N$, such that the following holds. For any finite set of $q$ there is a common subsequence along which the solutions of the auxiliary problems satisfy $z^N(X_N)\to z^*(X)$ and $U^N(X_N)\to U^*(X)$ almost surely, and $U^N\to U^*$ uniformly on the support of $F$.
+\end{proposition}
+\begin{proof}
+Take successively refined dyadic grids $\nl=\alpha_0<\alpha_1<\dots$ of $[\nl,\nh]$, with cells $\{\alpha_0\}$, $(\alpha_0,\alpha_1]$, $(\alpha_1,\alpha_2]$ and so on, and let $X_N$ be the right end point of the cell that contains $X$. Let $F_N$ be the law of $X_N$ with weight $1-1/N$ plus the uniform distribution on the grid with weight $1/N$, and let $\Lambda_N$ be the image of $\Lambda$ under the same map. Then $s_i\le2S$ for $i\ge2$ with $S=\sup s$, and the total weight is unchanged.
+
+\emph{Limits of solutions.} By Lemma~\ref{lem:bounds} and Helly's theorem, along a subsequence $U_0^N\to\tilde U_0$, $z^N\to\tilde z$ pointwise with $\tilde z$ nondecreasing, and $U^N$ converges uniformly. At continuity points $n$ of $\tilde z$, $n_N\to n$ implies $z^N(n_N)\to\tilde z(n)$. There are at most countably many discontinuities. On a further subsequence $z^N(X_N)$ converges at all those that are atoms of $F$, to values between the left and right limits of $\tilde z$. Replace $\tilde z$ by these values at these points and call the result $\hat z$. It is nondecreasing, generates the same $U$, and $z^N(X_N)\to\hat z(X)$ almost surely. By dominated convergence $\Phi_q(U_0^N,z^N;F_N,\Lambda_N)\to\Phi_q(\tilde U_0,\hat z;F,\Lambda)$.
+
+\emph{Recovery sequence.} Let $(U_0,z)$ be any allocation. For $n\in[\alpha_i,\alpha_{i+1})$ let $z^N(n)$ be the conditional expectation of $z(X)$ on the cell with right end point $\alpha_i$, or $z(\alpha_i)$ if that cell has probability zero. Then $z^N$ is nondecreasing and $z^N\le z$ everywhere. Hence $y^N\le y$, $U^N\le U$ and
+\begin{equation}\label{eq:domain}U_0\le v^N(n)\le v(n)\le v(\nh)<\sup u ,\end{equation}
+so $(U_0,z^N)$ is an allocation, with $v^N$ in a fixed compact subset of the range of $u$ for all $N$. (Recall that $u$ is unbounded below by our convention.) By martingale convergence $z^N(X_N)\to z(X)$ almost surely, and $z^N\to z$ at continuity points of $z$, so $U^N\to U$ uniformly. By \eqref{eq:domain} consumption is bounded, and dominated convergence gives $\Phi_q(U_0,z^N;F_N,\Lambda_N)\to\Phi_q(U_0,z;F,\Lambda)$. The left side does not exceed the maximum of the auxiliary problem.
+
+Together, $\Phi_q(\tilde U_0,\hat z;F,\Lambda)\ge\Phi_q(U_0,z;F,\Lambda)$ for every allocation, so $(\tilde U_0,\hat z)$ is a maximizer. It is unique, so the limit does not depend on the subsequence.
+
+If $z^*=0$ on a set of positive probability, this is an interval at the bottom, and raising $z$ there to a small $\zeta$ increases resources in proportion to $\zeta$ at a cost of order $\zeta^{\kappa}$. So $z^*>0$ almost everywhere; $x^*>0$ follows from $v^*\ge U_0^*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1}]
+Let $q_0>q_1$ belong to $G_0<G_1$ and change $u$ outside $I$ so that $T'\ge-e$ everywhere in case (i). The condition then also holds at all $q$ between $q_1$ and $q_0$. By Lemma~\ref{lem:finite}, for every $N$ utility and consumption are lower and wedges are higher at $q_1$ than at $q_0$. Take limits along the subsequence of Proposition~\ref{pro:approx} at $X_N$. In the limit $1-t=xy/z$ is positive and a continuous function of $(z,U,n)$, so the inequalities are preserved. Case (ii) is analogous, and in case (iii) both apply.
+\end{proof}
+
+\subsection{Strict changes with a continuum of types}\label{app:strict}
+
+Let $F$ have a positive continuously differentiable density $f$, $s$ be continuous, $\sigma=0$, $T\in C^1$, $z'>0$ on $[\nl,\nh]$ and $T'+e>0$. The optimum solves the boundary value problem
+\[U'=\frac yn,\qquad M'=qsf-xf,\qquad M(\nl)=M(\nh)=0,\qquad x+\frac{\kappa M}{nf}=\frac n{l^{1/e}} .\]
+The condition $M(\nl)=0$ uses $\sigma=0$. With a point mass of welfare weight at the bottom it would be $M(\nl)=q\sigma$, and the lowest type would face a positive marginal rate.
+
+The linearized problem without a change in $q$ has only the zero solution. If $(w,N)$ solves it and $w\le0$ at some point, the argument of Lemma~\ref{lem:w} carries this to an end point where $N\ne0$, unless the solution vanishes identically; the same applies to $(-w,-N)$. By the implicit function theorem the solution is continuously differentiable in $q$ and $z'>0$ is preserved nearby.
+
+Let $D=B+ey$, $D_t=B+ey(1-t)$, $r=w/D$, $\rho=r-\varepsilon$, $E=\varepsilon M-N$ and $K=E+\rho M$. The recursions of Section~\ref{sec:proof} become
+\begin{equation}\label{eq:ode}\begin{gathered}r'=-(T'+e)\frac{yrz'}{zD}+\alpha K,\qquad E'=xf\Bigl[\frac D{D_t}\rho+\beta E\Bigr],\\K'=Mr'+xf\beta K+qsf\rho,\qquad\xi-\eta=\frac D{D_t}\,\frac tM\,K,\end{gathered}\end{equation}
+with $\alpha=(1+e)yB(t/M)/(nDD_t)>0$, $\beta=ey(t/M)/D_t>0$ and $t/M=\kappa(1-t)/(nxf)>0$. The set $\{\rho\le0,E\le0\}$ is invariant moving up, $\{\rho<0<M,K<0\}$ is invariant moving up, and $\{\rho>0>M,K<0\}$ is invariant moving down. As in Steps 1 and 2 it follows that $E\ge0$ and $K\ge0$. Suppose $K=0$ at an interior point. Then $\rho M=-E\le0$. If $M>0$, then $\rho\le0$ and $K'<0$, so $K<0$ just above. If $M<0$, then $\rho\ge0$ and $K'>0$, so $K<0$ just below. If $M=0$, then $E=0$ is a minimum, so $\rho=0$; since $\rho'<0$, $E<0$ just above. All three are impossible, so $K>0$ and $\xi>\eta$ at every interior point.\qed
+
+\begin{remark}
+Example (a) of Proposition~\ref{pro:3} has counterparts with a continuum of types and utilitarian weights. Let $F_N$ have positive continuous densities on $[1,15]$ and converge weakly to the three-point distribution of the example. For $G=0$ and each of the two productivity levels, optimal earnings and wedges of types near the middle wage converge in measure to those of the middle type: the share of these types whose wedge differs from the limit by more than any given amount tends to zero. To see this, fix $q_N\to q$. The bounds of Lemma~\ref{lem:bounds} hold uniformly. Let $\mu$ be a weak limit of the joint distributions of $(n,z^N(n))$. As in Proposition~\ref{pro:approx}, $U_0^N$ and $U^N$ converge along a subsequence and the value of $\Phi_{q_N}$ converges to its integral under $\mu$. This limit is not below the value of any allocation for $F$ that is constant near the three wages, and these approximate all others. Since $\Phi_q$ is strictly concave in $z$ for given $U$, replacing the conditional distributions $\mu(\cdot\mid n)$ by their means would be a strict improvement unless they are degenerate. So they are, and the limit is the optimum for $F$. The surplus as a function of $q$ converges as well, which gives $q_N\to q$ for given $G$. For $N$ large, a 1\% rise in productivity thus raises the wedges of most types near the middle wage. The argument says nothing about whether these types are bunched.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:2}}\label{app:growth}
+\setcounter{equation}{0}\renewcommand{\theequation}{B.\arabic{equation}}\renewcommand{\theHequation}{B.\arabic{equation}}
+
+Multiplying all wages by $a$ is equivalent to a price $1/a$ for consumption goods at unchanged wages. Let $x$ now stand for the price divided by $u'$, and take derivatives with respect to $\ln a$ at $a=1$, in the notation of Section~\ref{sec:proof}. Then $dc=T(1-\xi)$ and $w=B(\xi-1)+ey\eta$. By \eqref{eq:regular} every type is a group of its own, and the auxiliary solution is the optimum for $a$ near 1. Let
+\[\chi_i=\frac{\Tb_i-1}{\Tb_i+e},\qquad D_i=B_i+ey_i,\quad D_i^+=B_i+ey_i^+,\qquad r_i=\frac{B_i\xi_i+ey_i\eta_i}{D_i},\quad r_i^+=\frac{B_i\xi_i+ey_i^+\eta_i}{D_i^+},\]
+with $\C_m=0$, $R_m=1$, $y_m^+=y_m$, $t_i=\C_iM_i$ and $E_i=\varepsilon M_i-N_i$. The linearized conditions are
+\begin{gather}\label{eq:B1}\eta_i=(1-t_i)\xi_i+\C_iN_i,\\\label{eq:B2}D_{i+1}r_{i+1}=D_i^+r_i^++\chi_iA_i,\qquad A_i=(\Tb_i+e)\Delta u_i=D_{i+1}-D_i^+ .\end{gather}
+Equation \eqref{eq:B2} combines the derivative of the incentive constraint, $B_{i+1}(\xi_{i+1}-1)+ey_{i+1}\eta_{i+1}=B_i(\xi_i-1)+ey_i^+\eta_i$, with $B_{i+1}-B_i=\int(T'-1)u'\dd c=(\Tb_i-1)\Delta u_i$. It says that $r_{i+1}$ is a weighted average of $r_i^+$ and $\chi_i$. If $\chi_i=\varepsilon$ for all $i$, then $\xi_i=\eta_i=\varepsilon$ solves the system and wedges do not move. We call this the neutral solution.
+
+\begin{lemma}\label{lem:B1}
+Let $\chi=0$ and $\varepsilon\le0$, and write $w_i=D_ir_i$, $w_i^+=D_i^+r_i^+$.
+
+(U) If $w_i\ge0$ and $N_{i-1}\le0$, then $w_i^+\ge0$ and $N_i\le0$, with $N_i<0$ if $w_i>0$.
+
+(L) If $w_i^+\ge0$ and $N_i\ge0$, then $w_i\ge0$ and $N_{i-1}\ge0$, with $N_{i-1}>0$ if one of the premises is strict.
+\end{lemma}
+\begin{proof}
+(U) Using $\C_ix_if_i=(1-t_i)(1-R_i)$, $[B+ey(1-t)R]\xi=w-ey\C(N_{i-1}+g\varepsilon)\ge0$. So $\xi\ge0$ and $N_i=N_{i-1}-xf\xi+g\varepsilon\le0$. If $\eta\ge0$, $w^+\ge0$; if $\eta<0$, $w^+\ge w$. (L) If $\xi\ge0$, then $N_{i-1}=N_i+xf\xi-g\varepsilon\ge0$, $\eta\ge0$ by \eqref{eq:B1} and $w\ge w^+$. If $\xi<0$, $w^+\ge0$ forces $\eta>0$, so $w\ge w^+$, and by \eqref{eq:B1} $N_i>(1-t)|\xi|/\C=xf|\xi|/(1-R)>xf|\xi|$, so $N_{i-1}>0$.
+\end{proof}
+
+\begin{lemma}\label{lem:B2}
+If $\varepsilon\le\chi_1\le\dots\le\chi_{m-1}$, then $r_i^+\le r_{i+1}\le\chi_i$ for all $i<m$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:B2} it suffices to show $r_i^+\le\chi_i$. The solution is linear in $(\chi,\varepsilon)$. It is the neutral solution for $\chi\equiv\varepsilon$ plus nonnegative multiples of the solutions for the step sources $\chi_i=1\{i\ge j\}$, $\varepsilon=0$, with coefficients $\chi_1-\varepsilon$ for $j=1$ and $\chi_j-\chi_{j-1}$ for $j\ge2$. It remains to show $r_i^+\le1\{i\ge j\}$ for the step solutions.
+
+Suppose $r_i^+>1$ for some $i\ge j$. Let $\tilde w=w-D$, $\tilde N=N-M$ and $\tilde\varepsilon=-1$. From type $j$ upward these satisfy the equations without source. If $\tilde N_i\le0$, repeated use of (U) gives $\tilde N_m<0$, a contradiction. If $\tilde N_i>0$, (L) leads down to $j$ with $w_j^+\ge D_j^+>0$ and $N_j>M_j\ge0$. Below $j$ there is no source, and (L) gives $N_0>0$, a contradiction. Suppose $r_i^+>0$ for some $i<j$. If $N_i\le0$, go up; the source is nonnegative, (U) still applies and $N_m<0$. If $N_i>0$, go down and find $N_0>0$. Both are contradictions.
+\end{proof}
+
+\begin{lemma}\label{lem:B3}
+Under the assumption of Lemma~\ref{lem:B2}, $E_i\le0$ and $\xi_i\le\eta_i$ for all $i$.
+\end{lemma}
+\begin{proof}
+Let $p=\xi-\varepsilon$, $h=\eta-\varepsilon$ and $\rho=r-\varepsilon$. Then $E_i-E_{i-1}=x_if_ip_i$ and $h_i=(1-t_i)p_i-\C_iE_i=(1-t_i)R_ip_i-\C_iE_{i-1}$, and $\rho_{i+1}\ge\rho_i^+$ by Lemma~\ref{lem:B2}. Suppose some $E_i>0$ and take the first. Then $p_i>0$ and, as $E_{i-1}\le0$, $h_i\ge0$, so $\rho_i^+>0$ and $\rho_{i+1}>0$. From then on, $\rho_l>0$ and $E_{l-1}>0$ imply $p_l>0$ (otherwise $h_l\le0$ and $\rho_l\le0$), $E_l>0$ and $\rho_l^+>0$. This contradicts $E_m=0$.
+
+Suppose $p_i>h_i$ for some $i<m$. Since $p_i-h_i=\C_i(M_ip_i+E_i)$ and $E_i\le0$, we have $M_i>0$ and $p_i>0$. With $\phi=B/D$ and $\phi^+=B/D^+$, $E_i+M_i\rho_i^+=(p_i-h_i)[1-t_i(1-\phi_i^+)]/\C_i>0$. So $\rho_{i+1}\ge\rho_i^+>0$ and $E_i+M_i\rho_{i+1}>0$. For $l=i+1$, from $\C_lM_{l-1}=1-(1-t_l)R_l-\C_lg_l$,
+\[E_{l-1}+M_{l-1}\rho_l=\frac{(p_l-h_l)\bigl[\phi_l+(1-\phi_l)(1-t_l)R_l\bigr]}{\C_l}-g_l\rho_l,\]
+and hence $p_l>h_l$. Continue upward. For $l=m$ we have $p_m=h_m$, and the left side equals $-g_m\rho_m\le0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Conclusion]
+From $f_iz_ih_i=y_i^+E_i-y_iE_{i-1}$ and $f_iT_ip_i=B_i(E_i-E_{i-1})$, summation by parts gives for any $\varepsilon$
+\begin{equation}\label{eq:B3}dG-k\dd Y=\bar C\bigl[1-\tb+\varepsilon(\tb+e)\bigr]-\sum_{i<m}E_i\bigl[\Tb_i+e-k(1+e)\bigr]\Delta u_i,\qquad\bar C=\sum f_ic_i ,\end{equation}
+for the change in the surplus net of $k\dd Y$. For constant $G$ replace the first term by $\bar C[1-\tb+\varepsilon(\tb+e)]+G(1+e\varepsilon)$ and set $k=0$ in the sum. The left side is strictly increasing in $\varepsilon$, so the condition that it be zero can be solved for $\varepsilon$ and the optimum is differentiable in $a$ by the implicit function theorem. To see the monotonicity, note that a change in $\varepsilon$ alone raises the surplus, and by Lemma~\ref{lem:finite}, whose proof uses only $A_i>0$, it lowers everyone's consumption, so $(1-k)\dd G-k\dd\bar C>0$. At $\varepsilon=\chi_1$, Lemma~\ref{lem:B3} gives $E_i\le0$, and the first term has the sign of $\Tb_1-\tb$, or of $Y\Tb_1-\bar C\tb$ for constant $G$. Under the assumptions of the theorem \eqref{eq:B3} is therefore nonnegative at $\varepsilon=\chi_1$. The equilibrium value of $\varepsilon$, at which it is zero, does not exceed $\chi_1$, and Lemma~\ref{lem:B3} gives $\xi_i\le\eta_i$. In the reversed case the argument applies with all signs changed, starting from $\varepsilon\ge\chi_1\ge\dots\ge\chi_{m-1}$, $\varepsilon=\chi_1$.
+\end{proof}
+
+\section{Proof of Proposition~\ref{pro:4}}\label{app:two}
+\setcounter{equation}{0}\renewcommand{\theequation}{C.\arabic{equation}}\renewcommand{\theHequation}{C.\arabic{equation}}
+
+\paragraph{Parts (a) and (b).} With one gap, $\varepsilon=\chi_1$ is the neutral solution, all $E_i$ vanish and \eqref{eq:B3} reduces to its first term, so the direction depends on $\Tb_1-\tb$. Let $\vartheta(c)=T(c)/c$, $\bar C=f_1c_1+f_2c_2$ and $\omega_2=f_2c_2/\bar C$. Because $T'=\vartheta+c\vartheta'$, integration by parts gives
+\begin{equation}\label{eq:C1}(\Tb_1-\tb)\Delta u=\int_{c_1}^{c_2}\vartheta'(c)\Psi(c)\dd c,\qquad\Psi(c)=cu'(c)+u(c_2)-u(c)-\omega_2\Delta u .\end{equation}
+Here $\Psi'=cu''<0$ and $\Psi(c_2)=c_2u'(c_2)-\omega_2\Delta u$. The binding incentive constraint gives $\Delta u=(y_2-y_1^+)/\kappa<\frac e{1+e}y_2$, and $t_2=0$ gives $y_2=u'(c_2)z_2$. As $f_2z_2\le Y$ and $\bar C=(1-k)Y$,
+\[\omega_2\Delta u<\frac{e}{(1+e)(1-k)}\,c_2u'(c_2),\]
+so $\Psi>0$ on $[c_1,c_2]$ if $k\le1/(1+e)$, and then $\Tb_1\ge\tb$. As $\Tb_1\ge\vartheta(c_1)>0$, $\Tb_1+e>0$. The bound on $k$ in Theorem~\ref{thm:2} is not needed with one gap. For (b) we need $Y\Tb_1\ge\bar C\tb$. From $\tb=\vartheta(c_1)+\omega_2\int\vartheta'\dd c$ and $\Tb_1\Delta u\ge\vartheta(c_1)\Delta u+\int\vartheta'[cu'+u(c_2)-u(c)]\dd c$, using $Y\ge\bar C$,
+\[\Bigl(\frac Y{\bar C}\Tb_1-\tb\Bigr)\Delta u\ge\int_{c_1}^{c_2}\vartheta'(c)\Bigl\{\frac Y{\bar C}\bigl[cu'(c)+u(c_2)-u(c)\bigr]-\omega_2\Delta u\Bigr\}\dd c .\]
+The expression in braces is decreasing, and at $c_2$ it is at least $\frac Y{\bar C}c_2u'(c_2)/(1+e)>0$.
+
+\paragraph{Part (c).} Fix $e$, $k\in(1/(1+e),1)$ and $f_1,f_2>0$ with $f_1+f_2=1$. Normalize $c_2=1$ and $u'(1)=1$, so that $x_2=1$ and $y_2=z_2$.
+
+\emph{Step 1: economies from allocations.} Let positive numbers $(c_1,y_1,z_1,z_2,\mathcal A)$ satisfy
+\begin{equation}\label{eq:C2}z_1=\mathcal Ay_1<z_2,\qquad f_1c_1+f_2=(1-k)(f_1z_1+f_2z_2),\qquad u(1)-u(c_1)=\frac{z_2-Ry_1}\kappa,\end{equation}
+where $n_1=z_1/y_1^{1/\kappa}$, $n_2=z_2^{1-1/\kappa}$ and $R=(n_1/n_2)^{\kappa}$, and
+\begin{equation}\label{eq:C3}0<M_1:=\frac{f_1(\mathcal A-x_1)}{1-R}<f_2 .\end{equation}
+Then this is the optimal allocation for wages $n_1,n_2$, $G=kY$ and weights $qs_1f_1=x_1f_1+M_1>0$, $qs_2f_2=f_2-M_1>0$: we have $t_2=0$, $t_1=1-x_1/\mathcal A=\C_1M_1$ and $M_1>0$, so Lemma~\ref{lem:aux} applies and \eqref{eq:regular} holds.
+
+\emph{Step 2: the limit $\delta\to0$.} Set $y_1=\delta$. Then $R=\mathcal A^{\kappa}(\delta/z_2)^{\kappa-1}\to0$. Solve the second equation in \eqref{eq:C2} for $z_2$ and insert it into the third to obtain an equation $H(c_1;\delta,u)=0$. For $\delta=0$,
+\[H(c_1;0,u)=u(1)-u(c_1)-\frac{f_1c_1+f_2}{\kappa(1-k)f_2}.\]
+Start with $\vartheta\equiv\alpha\in(0,1]$, that is, constant relative risk aversion $1/\alpha\ge1$. Then $H$ is strictly decreasing in $c_1$, tends to $+\infty$ as $c_1\to0$ and is negative at $c_1=1$. Let $c_1^\circ$ be its root and $x_1^\circ$ the corresponding value of $1/u'$. With $\mathcal A=x_1^\circ+f_2/(2f_1)$, \eqref{eq:C3} holds strictly at $\delta=0$, where $M_1=f_2/2$. Also $f_2z_2=Y$ and $\omega_2\Delta u=e/[(1+e)(1-k)]$ at $\delta=0$, so that
+\[\Psi^\circ(1)=1-\frac e{(1+e)(1-k)}<0\]
+because $k>1/(1+e)$. By continuity $\Psi^\circ<0$ on an interval to the left of 1. Choose a real analytic, bounded and strictly increasing function $\psi$ with $\int_{c_1^\circ}^1\psi'\Psi^\circ\dd c<0$, for example a sufficiently steep logistic function centered in this interval.
+
+\emph{Step 3: perturbation.} For $\tau>0$ let $\vartheta_\tau=\alpha+\tau\psi$ and let $u_\tau$ be the utility function with $T/c=\vartheta_\tau$, $u_\tau'(1)=1$ and $u_\tau(1)=0$. Its relative risk aversion $1/\vartheta_\tau$ is real analytic and strictly decreasing. As $(\tau,\delta)\to(0,0)$, $u_\tau$ and its first two derivatives converge uniformly on compact subsets of $(0,1]$, and $H$ and $\partial H/\partial c_1$ converge uniformly near $c_1^\circ$. By the implicit function theorem there is a root $c_1(\tau,\delta)\to c_1^\circ$, and \eqref{eq:C2}, \eqref{eq:C3} and $0<z_1<z_2$ hold for small $(\tau,\delta)$. By \eqref{eq:C1}
+\[(\Tb_1-\tb)\Delta u=\tau\int_{c_1}^1\psi'(c)\Psi_{\tau,\delta}(c)\dd c,\qquad\Psi_{\tau,\delta}\to\Psi^\circ\text{ uniformly},\]
+so $\Tb_1<\tb$ for some $\tau,\delta>0$.
+
+\emph{Step 4: conclusion.} At $\varepsilon=\chi_1$, \eqref{eq:B3} equals $\bar C(1+e)(\Tb_1-\tb)/(\Tb_1+e)<0$. It is strictly increasing in $\varepsilon$, so the equilibrium value exceeds $\chi_1$. The solution is the neutral one plus $\varepsilon-\chi_1$ times the response to a change in $\varepsilon$ alone. For the latter $\xi_1>\eta_1$ by Lemma~\ref{lem:strict}, since $s_1>0$ and $\Tb_1+e>0$. Hence $dt_1/d\ln a>0$.
+
+For $\alpha=1$ and $\psi>0$ we have $T'=\vartheta+c\vartheta'>1$, so $\Tb_1>1$ and $(e+\Tb_1)/(1+e)>1>k$. With one gap the monotonicity requirement of Theorem~\ref{thm:2} is empty. The condition $\Tb_1\ge\tb$ is the only one that fails.\qed
+
+\section{Computer-assisted steps}\label{app:computer}
+
+The programs that accompany the paper contain four certificates. They use ball or interval arithmetic with outward rounding (\citealp{Johansson2017}; see \citealp{Tucker2011} for the methods), and stop with an error if any inequality cannot be verified.
+
+\paragraph{Proposition~\ref{pro:3}(a).} With $G=0$ and utilitarian weights the unknowns are $(c_i,y_i)_{i\le3}$ and $q$, and the seven equations are $\sum f_i(x_i-q)=0$, the three first-order conditions for $y_i$, the two binding incentive constraints and the resource constraint. The integral of $u'$ in the incentive constraints is enclosed rigorously. For productivity 1 and 1.01 the Krawczyk operator \citep{Krawczyk1969} maps a box of radius $10^{-20}$ around an approximate solution into its interior, so the box contains an exact solution. In the box $M_1,M_2,q>0$, earnings increase with the type and all other incentive constraints are slack by at least $.22$. By concavity the solution is the global optimum. The difference of the wedges between the two productivity levels is
+\begin{center}\small\begin{tabular}{lcc}\toprule & type 1 & type 2\\\midrule
+$p=100$ & $-.00085608\ldots$ & $+.00034694\ldots$\\
+$p=40$ & $-.00068830\ldots$ & $+.00026050\ldots$\\\bottomrule\end{tabular}\end{center}
+The idea of certifying the full set of optimality conditions in this way is due to ChatGPT (GPT-6.2), which used it for a version of the example with piecewise constant relative risk aversion. GPT-6.2 also certified the case $p=100$ with a separate program that uses rational Newton--Cotes weights and a Cauchy estimate for the integrals. It finds a change in the wedge of type 2 between $.0003464$ and $.0003475$. This program is included in the package and we have rerun it.
+
+\paragraph{Proposition~\ref{pro:3}(b).} Let $s=\ln n$. With $t(s)$ given, consumption solves the scalar equation
+\[c'(s)=\frac{z(1-t)\bigl[1+e+e\,(\ln(1-t))'\bigr]}{1+ez(1-t)/T(c)},\qquad z=n\Bigl(\frac{n(1-t)}{x}\Bigr)^e,\]
+and the welfare weights follow from the first-order condition. The derivative with respect to $\ln a$ of the solution solves a linear boundary value problem in $(w,N)$ with the unknowns $w(\nl)$ and $\varepsilon$. We integrate these equations with Taylor polynomials and rigorous remainders on 300 steps. The program verifies, for $e=.5$ and $e=.3$:
+\begin{enumerate}[label=(\roman*)]
+\item $0\le t<1$, $z'>0$, and weights that are positive and increasing on $[0,3.5]$, so that the baseline is the unique optimum; Assumption 3 of \citet{FGS2026} also holds;
+\item the $2\times2$ system for $(w(\nl),\varepsilon)$ is nonsingular, with determinants $-1637.9$ and $-4623.2$; by the implicit function theorem the first-order conditions, with weights and $G/Y$ fixed, then have a continuously differentiable solution for $a$ near 1, along which $z'>0$, and which is optimal by concavity;
+\item $d\ln\frac1{1-t}/d\ln a>0$ on the intervals of Table~\ref{tab:cont}.
+\end{enumerate}
+A second program, written separately with the interval arithmetic of mpmath, another integration order and another step size, confirms the claims about the baseline allocation, the determinant and the sign, on wages $[1.013,1.868]$ and $[1.013,2.428]$. All these intervals are rounded inward.
+
+\paragraph{The highest type in Section~\ref{sec:needs}.} Let $\mu$ be the multiplier of the constraint that keeps the low type from choosing the bundle of the high type, relative to that of the resource constraint, and suppose that it is the only one that binds. The first-order conditions are $c_1=.4614+2\mu$, $c_2=2.6393-2\mu$, $z_1=1/c_1$ and $1/z_2=c_2/4-3\mu/2$, and indifference of the low type gives one equation in $\mu$. Bisection with interval arithmetic encloses a root $\mu=.10264$, with $c=(.6667,2.4340)$ and $z=(1.5000,2.2000)$. The other constraint is slack by $.97$. By concavity the allocation is the optimum for its $G$, and $t_2=1-c_2z_2/4=-.33870$. The example is due to GPT-6.2.
+
+\paragraph{Section~\ref{sec:linear}.} For a linear tax $t$ with transfer $b(t)=tZ(t)-G$, where $Z$ is aggregate earnings, the derivative of welfare is $E[u']b'(t)-E[u'z]$. Interval evaluation on a subdivision shows that it is positive on $[0,.675]$ for $G=0$ and negative on $[.675,.999]$ for $G=.1$, and that for $G=.1$ welfare at any $t\ge.999$ is lower than at $t=.667$. For $t<0$ the consumption of the low type is $z_1+t(Z-z_1)-G\le z_1-G$, because $z_1\le Z$, and utility is negative for the high type. Welfare is therefore below $.9732\max_l\{u(n_1l-G)-l^{\kappa}/\kappa\}$. This is less than $-1.542$ for $G=0$ and less than $-1.816$ for $G=.1$, while welfare is above $-1.373$ at $t=.675$ and above $-1.615$ at $t=.667$, respectively.
+
+\paragraph{The cost of not adjusting in Section~\ref{sec:numbers}.} These are floating-point computations without error bounds. With a continuum of types the optimum solves the boundary value problem of Appendix~\ref{app:strict}, here with $s=1$, by collocation. Let the transfer be cut by $d$ while the marginal rate at each income stays the same. At the earnings $z(m)$ of type $m$ the net-of-tax rate is $c(m)z(m)^{\kappa-1}m^{-\kappa}$, so for logarithmic utility the type $n$ that now chooses $z(m)$ satisfies $n=m(1-d/c(m))^{1/\kappa}$. Above the highest initial income the marginal rate is zero. No interpolation of the schedule is involved, and for $d=0$ the initial optimum is reproduced. This computation does not impose that earnings increase with the wage, and in its solution they fall slightly over the lowest .3\% of types. A separate program by GPT-6.2 imposes the requirement and determines the bunch at the bottom. The lowest .07\% of types share one income at the initial optimum, where the schedule has a kink, and the lowest .15\% and .43\% do so at the optima with higher needs. The program takes the kink into account when types choose after the cut. The losses are $.00478\%$ and $.0953\%$ of output in both computations.
+
+\paragraph{Other checks.} These are not part of any proof. Theorem~\ref{thm:1} was compared with solutions of the planner's problem with finitely many types, all incentive constraints in both directions and random weights, obtained from a conic solver. In about 48{,}000 random economies, of which about half have bunching and half have some $M_i<0$, the direction of change agrees with the theorem up to the accuracy of the solver. The identities in Section~\ref{sec:proof} and Appendix~\ref{app:growth} were confirmed in rational arithmetic at random points. The construction in the proof of Proposition~\ref{pro:4}(c) was carried out for fifteen economies with $e=.5$, 1 and 2, and the wedge of the low type rises with productivity in all of them.
+
+\section*{Data and code}
+The paper uses no data. Its source, all programs and their stored output are at \url{https://github.com/Guuuu233/fiscal-needs-growth-optimal-income-tax}.
+
+\section*{Statement on AI involvement}
+This paper was produced with substantial AI assistance, at the request of and under the direction of the human researcher. Claude (Anthropic) proposed the question, derived the results, wrote the proofs, the programs and the text, and carried out the literature search. ChatGPT (GPT-6.2, OpenAI) reviewed the work at four points, the last time with the complete paper and the programs, and contributed to it: it certified a piecewise version of example (a) in Proposition~\ref{pro:3} and later the smooth version with a program of its own, asked for the certificate behind Section~\ref{sec:linear}, and pointed out the assumption on welfare weights at the bottom needed for strict changes, the gap in the approximation argument closed by \eqref{eq:domain}, an incorrect statement about kinks, the example with a negative wedge of the highest type in Section~\ref{sec:needs}, which corrected a false statement, the need to exclude zero multipliers in \eqref{eq:regular}, and weaknesses of an earlier computation of the welfare loss, which it later computed again with a program of its own. Some programs have so far been run in full only by Claude, among them the first certificate for each part of Proposition~\ref{pro:3} and the comparison of Theorem~\ref{thm:1} with numerical solutions; the package lists them. The paper has not been peer reviewed. The author is responsible for the content.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt plus 1pt}
+\bibitem[Alder et~al.(2022)Alder, Boppart, and M\"uller]{ABM2022}
+Alder, S., T.~Boppart, and A.~M\"uller (2022). A theory of structural change that can fit the data. \emph{American Economic Journal: Macroeconomics} 14(2), 160--206.
+\bibitem[Ayaz et~al.(2023)Ayaz, Fricke, Fuest, and Sachs]{AFFS2023}
+Ayaz, M., L.~Fricke, C.~Fuest, and D.~Sachs (2023). Who should bear the burden of COVID-19 related fiscal pressure? An optimal income taxation perspective. \emph{European Economic Review} 153, 104381.
+\bibitem[Balcer and Sadka(1982)]{BalcerSadka1982}
+Balcer, Y., and E.~Sadka (1982). Horizontal equity, income taxation and self-selection with an application to income tax credits. \emph{Journal of Public Economics} 19(3), 291--309.
+\bibitem[Boadway and Jacquet(2008)]{BoadwayJacquet2008}
+Boadway, R., and L.~Jacquet (2008). Optimal marginal and average income taxation under maximin. \emph{Journal of Economic Theory} 143(1), 425--441.
+\bibitem[Brett and Weymark(2013)]{BrettWeymark2013}
+Brett, C., and J.~A. Weymark (2013). Comparative statics of optimal nonlinear income taxation with a publicly provided input and a nonlinear production technology. \emph{Journal of Public Economic Theory} 15(4), 519--546.
+\bibitem[Chade and Schlee(2012)]{ChadeSchlee2012}
+Chade, H., and E.~E. Schlee (2012). Optimal insurance with adverse selection. \emph{Theoretical Economics} 7(3), 571--607.
+\bibitem[Chetty(2006)]{Chetty2006}
+Chetty, R. (2006). A new method of estimating risk aversion. \emph{American Economic Review} 96(5), 1821--1834.
+\bibitem[Ferriere et~al.(2026)Ferriere, Gr\"ubener, and Sachs]{FGS2026}
+Ferriere, A., P.~Gr\"ubener, and D.~Sachs (2026). Optimal redistribution: Rising inequality vs.\ rising living standards. Manuscript, December 17, 2026.
+\bibitem[Garfinkel et~al.(1986)Garfinkel, Moreland, and Sadka]{GMS1986}
+Garfinkel, I., K.~W. Moreland, and E.~Sadka (1986). Budget size effects on the optimal linear income tax. \emph{Southern Economic Journal} 53(1), 187--200.
+\bibitem[Golosov et~al.(2006)Golosov, Tsyvinski, and Werning]{GTW2006}
+Golosov, M., A.~Tsyvinski, and I.~Werning (2006). New dynamic public finance: A user's guide. \emph{NBER Macroeconomics Annual} 21, 317--363.
+\bibitem[Heathcote et~al.(2017)Heathcote, Storesletten, and Violante]{HSV2017}
+Heathcote, J., K.~Storesletten, and G.~L. Violante (2017). Optimal tax progressivity: An analytical framework. \emph{Quarterly Journal of Economics} 132(4), 1693--1754.
+\bibitem[Heathcote and Tsujiyama(2021)]{HeathcoteTsujiyama2021}
+Heathcote, J., and H.~Tsujiyama (2021). Optimal income taxation: Mirrlees meets Ramsey. \emph{Journal of Political Economy} 129(11), 3141--3184.
+\bibitem[Ihori(1980)]{Ihori1980}
+Ihori, T. (1980). Sufficient conditions for the optimal degree of progression to decrease with the government revenue requirement. \emph{Economics Letters} 6(3), 267--272.
+\bibitem[Ihori(1987)]{Ihori1987}
+Ihori, T. (1987). The optimal linear income tax: A diagrammatic analysis. \emph{Journal of Public Economics} 34(3), 379--390.
+\bibitem[Johansson(2017)]{Johansson2017}
+Johansson, F. (2017). Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic. \emph{IEEE Transactions on Computers} 66(8), 1281--1292.
+\bibitem[Krawczyk(1969)]{Krawczyk1969}
+Krawczyk, R. (1969). Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken. \emph{Computing} 4, 187--201.
+\bibitem[Mirrlees(1971)]{Mirrlees1971}
+Mirrlees, J.~A. (1971). An exploration in the theory of optimum income taxation. \emph{Review of Economic Studies} 38(2), 175--208.
+\bibitem[Mirrlees(1994)]{Mirrlees1994}
+Mirrlees, J.~A. (1994). Optimal taxation and government finance. In J.~M. Quigley and E.~Smolensky (eds.), \emph{Modern Public Finance}, pp.~213--231. Harvard University Press.
+\bibitem[Mirrlees(2004)]{Mirrlees2004}
+Mirrlees, J.~A. (2004). Global public economics. In A.~B. Atkinson (ed.), \emph{New Sources of Development Finance}, pp.~200--209. Oxford University Press.
+\bibitem[Simula(2010)]{Simula2010}
+Simula, L. (2010). Optimal nonlinear income tax and nonlinear pricing: Optimality conditions and comparative static properties. \emph{Social Choice and Welfare} 35(2), 199--220.
+\bibitem[Swanson(2012)]{Swanson2012}
+Swanson, E.~T. (2012). Risk aversion and the labor margin in dynamic equilibrium models. \emph{American Economic Review} 102(4), 1663--1691.
+\bibitem[Tucker(2011)]{Tucker2011}
+Tucker, W. (2011). \emph{Validated Numerics: A Short Introduction to Rigorous Computations}. Princeton University Press.
+\bibitem[Weymark(1987)]{Weymark1987}
+Weymark, J.~A. (1987). Comparative static properties of optimal nonlinear income taxes. \emph{Econometrica} 55(5), 1165--1185.
+\end{thebibliography}
+\end{document}

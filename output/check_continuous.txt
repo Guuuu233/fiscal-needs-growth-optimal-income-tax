@@ -1,0 +1,8 @@
+e = 0.5, G/Y = 0.20723; baseline schedule reproduced: True
+  productivity x 1.01: largest rise 0.009 points, at n = 1.4 from 11.90% to 11.91%, largest fall 0.073 points; rates rise for 18% of types; earnings increasing: True
+  productivity x 1.1: largest rise 0.085 points, at n = 1.4 from 11.90% to 11.98%, largest fall 0.700 points; rates rise for 18% of types; earnings increasing: True
+  productivity x 1.3: largest rise 0.242 points, at n = 1.4 from 11.90% to 12.13%, largest fall 1.938 points; rates rise for 18% of types; earnings increasing: True
+e = 0.3, G/Y = 0.18417; baseline schedule reproduced: True
+  productivity x 1.01: largest rise 0.021 points, at n = 1.4 from 11.90% to 11.92%, largest fall 0.094 points; rates rise for 25% of types; earnings increasing: True
+  productivity x 1.1: largest rise 0.206 points, at n = 1.4 from 11.90% to 12.10%, largest fall 0.906 points; rates rise for 26% of types; earnings increasing: True
+  productivity x 1.3: largest rise 0.582 points, at n = 1.4 from 11.90% to 12.48%, largest fall 2.508 points; rates rise for 26% of types; earnings increasing: True

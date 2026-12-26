@@ -1,0 +1,32 @@
+certify_discrete exit=0 output: same
+certify_continuous_e5 exit=0 output: same
+certify_continuous_e3 exit=0 output: same
+certify_continuous_mpmath_e5 exit=0 output: same
+certify_continuous_mpmath_e3 exit=0 output: same
+certify_linear_tax exit=0 output: same
+certify_upward exit=0 output: same
+gpt62_discrete exit=0 output: same
+check_identities exit=0 output: same
+check_continuous exit=0 output: same
+new/fig1_data.txt data: same
+check_linear_example exit=0 output: same
+check_two_types_e05 exit=0 output: same
+check_two_types_e1 exit=0 output: same
+check_two_types_e2 exit=0 output: same
+check_two_types_conditions exit=0 output: same
+check_full_problem_1 exit=0 output: same
+check_full_problem_2 exit=0 output: same
+check_full_problem_3 exit=0 output: same
+check_full_problem_4 exit=0 output: same
+check_full_problem_5 exit=0 output: same
+check_full_problem_6 exit=0 output: same
+illustration_table exit=0 output: same
+illustration_growth exit=0 output: same
+illustration_figure exit=0 output: same
+new/fig2_data.txt data: same
+welfare_cost exit=0 output: same
+gpt62_welfare exit=0 output: same
+test_failure_modes exit=0 output: same
+figures exit=0
+pdf_aside exit=0
+latex exit=0 no warnings

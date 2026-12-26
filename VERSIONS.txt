@@ -1,0 +1,8 @@
+Software used for the stored outputs of version 1.0.0
+
+Programs:  CPython 3.13.18, NumPy 2.5.3, SciPy 1.18.1, mpmath 1.3.0, python-flint 0.9.0, clarabel 0.11.1, SymPy 1.14.0
+Figures:   Matplotlib 3.11.2
+Paper:     pdfTeX 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian), Latexmk, John Collins, 31 Jan. 2024. Version 4.83
+Platform:  Linux 6.18 x86_64
+
+The full rerun also passes with NumPy 2.3.5, SciPy 1.17.0, python-flint 0.8.0 and Matplotlib 3.10.8.
